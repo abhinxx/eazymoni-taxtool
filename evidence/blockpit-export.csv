@@ -1,0 +1,11 @@
+Date (UTC);Integration Name;Label;Outgoing Asset;Outgoing Amount;Incoming Asset;Incoming Amount;Fee Asset (optional);Fee Amount (optional);Comment (optional);Trx. ID (optional);Source Type;Source Name
+15.12.2025 10:00:00;Manual Integration;Trade;BTC;0.05;EUR;3720.19;;;sell;T10;Manual;Manual
+15.09.2025 10:00:00;Manual Integration;Trade;SOL;23.76701845;EUR;4757.44;;;sell;T09;Manual;Manual
+15.08.2025 10:00:00;Manual Integration;Trade;ETH;1;SOL;23.76701845;;;swap;T08;Manual;Manual
+15.07.2025 10:00:00;Manual Integration;Trade;BTC;0.03;EUR;3017.06;;;sell;T07;Manual;Manual
+01.07.2025 00:00:00;Manual Integration;Staking;;;ETH;0.003;;;staking_reward;T06;Manual;Manual
+01.06.2025 00:00:00;Manual Integration;Staking;;;ETH;0.003;;;staking_reward;T05;Manual;Manual
+01.05.2025 00:00:00;Manual Integration;Staking;;;ETH;0.003;;;staking_reward;T04;Manual;Manual
+15.04.2025 11:00:00;Manual Integration;Trade;EUR;1436.42;ETH;1;;;buy;T03;Manual;Manual
+15.04.2025 10:00:00;Manual Integration;Trade;EUR;3017.61;BTC;0.04;;;buy;T02;Manual;Manual
+02.12.2024 10:00:00;Manual Integration;Trade;EUR;4565.8;BTC;0.05;;;buy;T01;Manual;Manual
