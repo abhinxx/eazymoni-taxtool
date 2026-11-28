@@ -170,6 +170,9 @@ def run(path):
     rel = Path(path).resolve().relative_to(ROOT)
     print(f"\n=== {rel}  [{data.get('tool', '?')}, {data.get('source', '?')}]")
     total = None
+    if data.get("status") == "discontinued":
+        print(f"Not tested: {data.get('note', 'discontinued')}")
+        return rel, None, "discontinued, not tested"
     if data.get("kind") == "observation":
         ok, lines, hok, hlines = score_observation(data)
         print(f"Transactions recognised correctly: {ok}/10")

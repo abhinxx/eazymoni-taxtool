@@ -1,4 +1,54 @@
 
+=== observations/blockpit.json  [Blockpit, hands-on, screenshots read by agent]
+Transactions recognised correctly: 7/10
+  T04: EUR 4.76 vs 4.89
+  T06: EUR 6.34 vs 6.18
+  T08: EUR 3966.63 vs 3850.97
+Holdings 31.12.2025 correct: 3/3
+  BTC: ok
+  ETH: ok
+  SOL: ok
+Import: None min, first try: True, errors shown: not tested
+Tax report: not available in free version (report test not run)
+
+=== observations/coinfox.json  [Coinfox, hands-on, screenshots read by agent]
+Not tested: Sign-up page: 'CoinFox has been discontinued. All CoinFox features are now available on CoinTracking.'
+
+=== observations/coinpanda.json  [Coinpanda, hands-on, screenshots read by agent]
+Transactions recognised correctly: 9/10
+  T04: EUR 4.82 vs 4.89
+Holdings 31.12.2025 correct: 3/3
+  BTC: ok
+  ETH: ok
+  SOL: ok
+Import: None min, first try: True, errors shown: not tested
+Tax report: not available in free version (report test not run)
+
+=== observations/cointracking.json  [CoinTracking, hands-on, screenshots read by agent]
+Transactions recognised correctly: 6/10
+  T04: EUR 4.76 vs 4.89
+  T05: EUR 6.72 vs 6.64
+  T06: EUR 6.37 vs 6.18
+  T08: EUR 3977.16 vs 3850.97
+Holdings 31.12.2025 correct: 3/3
+  BTC: ok
+  ETH: ok
+  SOL: ok
+Import: None min, first try: False, errors shown: row-level: every rejected row named with reason + summary counts
+Tax report: not available in free version (report test not run)
+
+=== observations/divly.json  [Divly, hands-on, screenshots read by agent]
+Transactions recognised correctly: 7/10
+  T04: EUR 4.77 vs 4.89
+  T06: EUR 6.32 vs 6.18
+  T08: EUR 3954.84 vs 3850.97
+Holdings 31.12.2025 correct: 3/3
+  BTC: ok
+  ETH: ok
+  SOL: ok
+Import: None min, first try: None, errors shown: not tested
+Tax report: not available in free version (report test not run)
+
 === reports/synthetic/01-correct.json  [SYNTHETIC 01-correct, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
@@ -63,6 +113,11 @@
   REPORT QUALITY: 14/20
 
 === SUMMARY
+  observations/blockpit.json                                     -  7/10 tx, 3/3 holdings
+  observations/coinfox.json                                      -  discontinued, not tested
+  observations/coinpanda.json                                    -  9/10 tx, 3/3 holdings
+  observations/cointracking.json                                 -  6/10 tx, 3/3 holdings
+  observations/divly.json                                        -  7/10 tx, 3/3 holdings
   reports/synthetic/01-correct.json                          20/20  
   reports/synthetic/02-swap-tax-neutral.json                 16/20  
   reports/synthetic/03-staking-missing.json                  17/20  

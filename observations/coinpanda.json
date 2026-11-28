@@ -1,0 +1,119 @@
+{
+  "kind": "observation",
+  "source": "hands-on, screenshots read by agent",
+  "test_date": "2026-11-28",
+  "tool": "Coinpanda",
+  "url": "https://app.coinpanda.io",
+  "tester": "Abhinav",
+  "plan_seen": "Free (Tax Reports > Plan and Upgrades)",
+  "import": {
+    "route": "Accounts > Custom (CSV upload)",
+    "file": "imports/coinpanda.csv",
+    "accepted_first_try": true,
+    "attempts": 1,
+    "tx_imported": 10,
+    "errors_shown": "not tested",
+    "minutes": null
+  },
+  "transactions": {
+    "T01": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4565.8
+    },
+    "T02": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.61
+    },
+    "T03": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 1436.42
+    },
+    "T04": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4.82
+    },
+    "T05": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.7
+    },
+    "T06": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.22
+    },
+    "T07": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.06
+    },
+    "T08": {
+      "type": "swap",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3837.64
+    },
+    "T09": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4757.44
+    },
+    "T10": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3720.19
+    }
+  },
+  "disposals": {
+    "T07": 277.58,
+    "T08": 2401.22,
+    "T09": 919.8,
+    "T10": {
+      "total": -369.34,
+      "taxable": null,
+      "tax_free": null
+    }
+  },
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 754.4,
+      "cost_basis_source": "derived from per-transaction cost"
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 17.74,
+      "cost_basis_source": "derived"
+    },
+    "SOL": {
+      "amount": 0,
+      "cost_basis_eur": 0.0,
+      "cost_basis_source": "not listed"
+    }
+  },
+  "method_shown": "FIFO - First In First Out, home country Germany (Tax Reports settings)",
+  "holding_period_split_shown": "not in screens captured (T10 shown as one sale, -369.34)",
+  "tax_report_2025": "not captured: Tax Reports page showed 2026 (all 0.00); Complete Tax Report 'Generate'",
+  "anomalies": [
+    "Portfolio shows 'Cost basis EUR 12,267' for holdings worth EUR 3,028. Likely explanation (not confirmed): no EUR deposit in the dataset, so EUR cash is carried at all sale proceeds (11,494.69) + crypto 772.14 = 12,266.83"
+  ],
+  "evidence": [
+    "evidence/coinpanda-transactions.png",
+    "evidence/coinpanda-holdings.png",
+    "evidence/coinpanda-portfolio-cost-basis.png",
+    "evidence/coinpanda-tax-settings-2026.png"
+  ]
+}

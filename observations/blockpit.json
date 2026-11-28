@@ -1,0 +1,120 @@
+{
+  "kind": "observation",
+  "source": "hands-on, screenshots read by agent",
+  "test_date": "2026-11-28",
+  "tool": "Blockpit",
+  "url": "https://app.blockpit.io",
+  "tester": "Louisa",
+  "plan_seen": "License FREE on Reports; banner 'Blockpit Plus - Your 14-day free trial is active'",
+  "import": {
+    "route": "Manual Integration > upload template",
+    "file": "imports/blockpit.csv",
+    "accepted_first_try": true,
+    "attempts": 1,
+    "tx_imported": 10,
+    "errors_shown": "not tested",
+    "minutes": null
+  },
+  "transactions": {
+    "T01": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4565.8
+    },
+    "T02": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.61
+    },
+    "T03": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 1436.42
+    },
+    "T04": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4.76
+    },
+    "T05": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.68
+    },
+    "T06": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.34
+    },
+    "T07": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.06
+    },
+    "T08": {
+      "type": "swap",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3966.63
+    },
+    "T09": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4757.44
+    },
+    "T10": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3720.19
+    }
+  },
+  "disposals": {
+    "T07": 277.58,
+    "T08": 2530.21,
+    "T09": 790.81,
+    "T10": {
+      "total": -369.34,
+      "taxable": null,
+      "tax_free": null
+    }
+  },
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 754.4,
+      "cost_basis_source": "derived from per-transaction cost (4565.80+3017.61-2739.48-4089.53)"
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 17.78,
+      "cost_basis_source": "derived (staking values)"
+    },
+    "SOL": {
+      "amount": 0,
+      "cost_basis_eur": 0.0,
+      "cost_basis_source": "not listed"
+    }
+  },
+  "method_shown": "FIFO, cost basis tracking per integration (Reports settings)",
+  "holding_period_split_shown": "no (Holding Period page empty before recalculation)",
+  "tax_report_2025": "locked: \u00a720, \u00a722 Nr.3, \u00a723 and tax-free sections show padlocks; 'Download Example Report'",
+  "transaction_export_free": true,
+  "anomalies": [
+    "Reports screenshot has tax year 2026 selected (0/0 transactions); the 2025 view was not captured, but all tax-result sections show a padlock on the FREE licence."
+  ],
+  "evidence": [
+    "evidence/blockpit-transactions-gains.png",
+    "evidence/blockpit-holdings.png",
+    "evidence/blockpit-report-locked.png",
+    "evidence/blockpit-export.csv"
+  ]
+}

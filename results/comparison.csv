@@ -1,0 +1,137 @@
+tool,group,check,expected,observed,deviation_pct,verdict,evidence,note
+cointracking,1 transactions,T01 type,buy,buy,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T01 EUR value,4565.8,4565.8,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T02 type,buy,buy,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T02 EUR value,3017.61,3017.61,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T03 type,buy,buy,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T03 EUR value,1436.42,1436.42,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T04 type,staking_reward,staking_reward,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T04 EUR value,4.89,4.76,-2.66,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",price-source sensitive (tool's own intraday price)
+cointracking,1 transactions,T05 type,staking_reward,staking_reward,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T05 EUR value,6.64,6.72,1.2,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",price-source sensitive (tool's own intraday price)
+cointracking,1 transactions,T06 type,staking_reward,staking_reward,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T06 EUR value,6.18,6.37,3.07,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",price-source sensitive (tool's own intraday price)
+cointracking,1 transactions,T07 type,sell,sell,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T07 EUR value,3017.06,3017.06,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T08 type,swap,swap,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T08 EUR value,3850.97,3977.16,3.28,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",price-source sensitive (tool's own intraday price)
+cointracking,1 transactions,T09 type,sell,sell,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T09 EUR value,4757.44,4757.44,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T10 type,sell,sell,,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,1 transactions,T10 EUR value,3720.19,3720.19,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,2 holdings 31.12.2025,BTC amount,0.01,0.01,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,2 holdings 31.12.2025,BTC cost basis,754.4,754.4,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png","shown: Realized & Unrealized Gains, Cost 754.40 EUR, avg 75,440.25/unit"
+cointracking,2 holdings 31.12.2025,ETH amount,0.009,0.009,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,2 holdings 31.12.2025,ETH cost basis,17.71,17.85,0.79,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png","shown: Realized & Unrealized Gains, Cost 17.85 EUR"
+cointracking,2 holdings 31.12.2025,SOL amount,0.0,0,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,2 holdings 31.12.2025,SOL cost basis,0.0,0.0,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png","hidden (zero balance); audit report: bought 3,977.16, sold 4,757.44"
+cointracking,3 gains per sale,T07 gain,277.58,277.58,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,3 gains per sale,T08 gain,2414.55,2540.74,5.23,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,3 gains per sale,T09 gain,906.47,780.28,-13.92,deviation,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,3 gains per sale,T10 total gain (both lots),-369.33,-369.34,-0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,3 gains per sale,T10 taxable part (lot held < 1 year),-31.09,,,not visible,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",shows whether the one-year rule is applied
+cointracking,4 price-independent totals,T08 + T09 gain (swap chain),3321.02,3321.02,0.0,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",swap price moves gain between T08 and T09; the sum must not change
+cointracking,4 price-independent totals,staking income total (section 22),17.71,17.85,0.79,match,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",
+cointracking,4 price-independent totals,short-term gains section 23 (derived from per-sale figures),3567.51,,,not visible,"evidence/cointracking-audit-report.png, evidence/cointracking-gains-cost-basis.png",needs the T10 split; tax report itself is paywalled
+blockpit,1 transactions,T01 type,buy,buy,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T01 EUR value,4565.8,4565.8,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T02 type,buy,buy,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T02 EUR value,3017.61,3017.61,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T03 type,buy,buy,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T03 EUR value,1436.42,1436.42,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T04 type,staking_reward,staking_reward,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T04 EUR value,4.89,4.76,-2.66,deviation,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",price-source sensitive (tool's own intraday price)
+blockpit,1 transactions,T05 type,staking_reward,staking_reward,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T05 EUR value,6.64,6.68,0.6,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",price-source sensitive (tool's own intraday price)
+blockpit,1 transactions,T06 type,staking_reward,staking_reward,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T06 EUR value,6.18,6.34,2.59,deviation,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",price-source sensitive (tool's own intraday price)
+blockpit,1 transactions,T07 type,sell,sell,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T07 EUR value,3017.06,3017.06,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T08 type,swap,swap,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T08 EUR value,3850.97,3966.63,3.0,deviation,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",price-source sensitive (tool's own intraday price)
+blockpit,1 transactions,T09 type,sell,sell,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T09 EUR value,4757.44,4757.44,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T10 type,sell,sell,,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,1 transactions,T10 EUR value,3720.19,3720.19,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,2 holdings 31.12.2025,BTC amount,0.01,0.01,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,2 holdings 31.12.2025,BTC cost basis,754.4,754.4,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",derived from per-transaction cost (4565.80+3017.61-2739.48-4089.53)
+blockpit,2 holdings 31.12.2025,ETH amount,0.009,0.009,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,2 holdings 31.12.2025,ETH cost basis,17.71,17.78,0.4,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",derived (staking values)
+blockpit,2 holdings 31.12.2025,SOL amount,0.0,0,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,2 holdings 31.12.2025,SOL cost basis,0.0,0.0,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",not listed
+blockpit,3 gains per sale,T07 gain,277.58,277.58,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,3 gains per sale,T08 gain,2414.55,2530.21,4.79,deviation,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,3 gains per sale,T09 gain,906.47,790.81,-12.76,deviation,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,3 gains per sale,T10 total gain (both lots),-369.33,-369.34,-0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,3 gains per sale,T10 taxable part (lot held < 1 year),-31.09,,,not visible,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",shows whether the one-year rule is applied
+blockpit,4 price-independent totals,T08 + T09 gain (swap chain),3321.02,3321.02,0.0,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",swap price moves gain between T08 and T09; the sum must not change
+blockpit,4 price-independent totals,staking income total (section 22),17.71,17.78,0.4,match,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",
+blockpit,4 price-independent totals,short-term gains section 23 (derived from per-sale figures),3567.51,,,not visible,"evidence/blockpit-transactions-gains.png, evidence/blockpit-holdings.png",needs the T10 split; tax report itself is paywalled
+divly,1 transactions,T01 type,buy,buy,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T01 EUR value,4565.8,4565.8,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T02 type,buy,buy,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T02 EUR value,3017.61,3017.61,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T03 type,buy,buy,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T03 EUR value,1436.42,1436.42,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T04 type,staking_reward,staking_reward,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T04 EUR value,4.89,4.77,-2.45,deviation,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",price-source sensitive (tool's own intraday price)
+divly,1 transactions,T05 type,staking_reward,staking_reward,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T05 EUR value,6.64,6.69,0.75,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",price-source sensitive (tool's own intraday price)
+divly,1 transactions,T06 type,staking_reward,staking_reward,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T06 EUR value,6.18,6.32,2.27,deviation,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",price-source sensitive (tool's own intraday price)
+divly,1 transactions,T07 type,sell,sell,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T07 EUR value,3017.06,3017.06,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T08 type,swap,swap,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T08 EUR value,3850.97,3954.84,2.7,deviation,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",price-source sensitive (tool's own intraday price)
+divly,1 transactions,T09 type,sell,sell,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T09 EUR value,4757.44,4757.44,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T10 type,sell,sell,,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,1 transactions,T10 EUR value,3720.19,3720.19,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,2 holdings 31.12.2025,BTC amount,0.01,0.01,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,2 holdings 31.12.2025,BTC cost basis,754.4,754.4,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",derived from per-transaction cost basis changes (ledger shows BTC 0.06 -> 0.01)
+divly,2 holdings 31.12.2025,ETH amount,0.009,0.009,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,2 holdings 31.12.2025,ETH cost basis,17.71,17.78,0.4,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",derived
+divly,2 holdings 31.12.2025,SOL amount,0.0,0,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,2 holdings 31.12.2025,SOL cost basis,0.0,0.0,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",derived
+divly,3 gains per sale,T07 gain,277.58,277.58,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,3 gains per sale,T08 gain,2414.55,2518.42,4.3,deviation,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,3 gains per sale,T09 gain,906.47,802.6,-11.46,deviation,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,3 gains per sale,T10 total gain (both lots),-369.33,,,not visible,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,3 gains per sale,T10 taxable part (lot held < 1 year),-31.09,-31.09,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",shows whether the one-year rule is applied
+divly,4 price-independent totals,T08 + T09 gain (swap chain),3321.02,3321.02,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",swap price moves gain between T08 and T09; the sum must not change
+divly,4 price-independent totals,staking income total (section 22),17.71,17.78,0.4,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",
+divly,4 price-independent totals,short-term gains section 23 (derived from per-sale figures),3567.51,3567.51,0.0,match,"evidence/divly-transactions.png, evidence/divly-T10-holding-rule.png",needs the T10 split; tax report itself is paywalled
+coinpanda,1 transactions,T01 type,buy,buy,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T01 EUR value,4565.8,4565.8,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T02 type,buy,buy,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T02 EUR value,3017.61,3017.61,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T03 type,buy,buy,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T03 EUR value,1436.42,1436.42,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T04 type,staking_reward,staking_reward,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T04 EUR value,4.89,4.82,-1.43,deviation,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",price-source sensitive (tool's own intraday price)
+coinpanda,1 transactions,T05 type,staking_reward,staking_reward,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T05 EUR value,6.64,6.7,0.9,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",price-source sensitive (tool's own intraday price)
+coinpanda,1 transactions,T06 type,staking_reward,staking_reward,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T06 EUR value,6.18,6.22,0.65,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",price-source sensitive (tool's own intraday price)
+coinpanda,1 transactions,T07 type,sell,sell,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T07 EUR value,3017.06,3017.06,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T08 type,swap,swap,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T08 EUR value,3850.97,3837.64,-0.35,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",price-source sensitive (tool's own intraday price)
+coinpanda,1 transactions,T09 type,sell,sell,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T09 EUR value,4757.44,4757.44,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T10 type,sell,sell,,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,1 transactions,T10 EUR value,3720.19,3720.19,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,2 holdings 31.12.2025,BTC amount,0.01,0.01,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,2 holdings 31.12.2025,BTC cost basis,754.4,754.4,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",derived from per-transaction cost
+coinpanda,2 holdings 31.12.2025,ETH amount,0.009,0.009,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,2 holdings 31.12.2025,ETH cost basis,17.71,17.74,0.17,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",derived
+coinpanda,2 holdings 31.12.2025,SOL amount,0.0,0,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,2 holdings 31.12.2025,SOL cost basis,0.0,0.0,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",not listed
+coinpanda,3 gains per sale,T07 gain,277.58,277.58,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,3 gains per sale,T08 gain,2414.55,2401.22,-0.55,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,3 gains per sale,T09 gain,906.47,919.8,1.47,deviation,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,3 gains per sale,T10 total gain (both lots),-369.33,-369.34,-0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,3 gains per sale,T10 taxable part (lot held < 1 year),-31.09,,,not visible,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",shows whether the one-year rule is applied
+coinpanda,4 price-independent totals,T08 + T09 gain (swap chain),3321.02,3321.02,0.0,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",swap price moves gain between T08 and T09; the sum must not change
+coinpanda,4 price-independent totals,staking income total (section 22),17.71,17.74,0.17,match,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",
+coinpanda,4 price-independent totals,short-term gains section 23 (derived from per-sale figures),3567.51,,,not visible,"evidence/coinpanda-transactions.png, evidence/coinpanda-holdings.png",needs the T10 split; tax report itself is paywalled

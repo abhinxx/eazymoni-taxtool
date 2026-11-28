@@ -1,0 +1,121 @@
+{
+  "kind": "observation",
+  "source": "hands-on, screenshots read by agent",
+  "test_date": "2026-11-28",
+  "tool": "Divly",
+  "url": "https://app.divly.com",
+  "tester": "Abhinav",
+  "plan_seen": "free ('UPGRADE ACCOUNT')",
+  "import": {
+    "route": "Add Wallets & Exchanges > Import Custom File (File Import)",
+    "file": "imports/divly.csv",
+    "accepted_first_try": null,
+    "attempts": null,
+    "tx_imported": 10,
+    "errors_shown": "not tested",
+    "minutes": null,
+    "note": "Tester first could not find a generic upload; exchange importers dominate the list. 'Custom' search finds it."
+  },
+  "transactions": {
+    "T01": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4565.8
+    },
+    "T02": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.61
+    },
+    "T03": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 1436.42
+    },
+    "T04": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4.77
+    },
+    "T05": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.69
+    },
+    "T06": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.32
+    },
+    "T07": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.06
+    },
+    "T08": {
+      "type": "swap",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3954.84
+    },
+    "T09": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4757.44
+    },
+    "T10": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3720.19
+    }
+  },
+  "disposals": {
+    "T07": 277.58,
+    "T08": 2518.42,
+    "T09": 802.6,
+    "T10": {
+      "total": null,
+      "taxable": -31.09,
+      "tax_free": null
+    }
+  },
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 754.4,
+      "cost_basis_source": "derived from per-transaction cost basis changes (ledger shows BTC 0.06 -> 0.01)"
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 17.78,
+      "cost_basis_source": "derived"
+    },
+    "SOL": {
+      "amount": 0,
+      "cost_basis_eur": 0.0,
+      "cost_basis_source": "derived"
+    }
+  },
+  "method_shown": "FIFO (Germany) on every transaction",
+  "holding_period_split_shown": "yes: T10 shows only the 0.03 BTC from 2025 (sale 2,232.11, cost 2,263.21, loss -31.09) with note 'only cryptocurrencies acquired within 365 days prior to the sale are subject to taxation'",
+  "tax_report_2025": "paywalled: \u00a723 and \u00a722 income and total blurred; limits 1000 EUR and 256 EUR shown",
+  "anomalies": [],
+  "evidence": [
+    "evidence/divly-transactions.png",
+    "evidence/divly-T10-holding-rule.png",
+    "evidence/divly-T08-swap.png",
+    "evidence/divly-T09-sale.png",
+    "evidence/divly-T07-and-staking.png",
+    "evidence/divly-staking.png",
+    "evidence/divly-report-paywalled.png"
+  ]
+}

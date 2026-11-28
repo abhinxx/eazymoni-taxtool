@@ -1,0 +1,13 @@
+{
+  "kind": "observation",
+  "source": "hands-on, screenshots read by agent",
+  "test_date": "2026-11-28",
+  "tool": "Coinfox",
+  "url": "https://app.coinfox.io",
+  "tester": "Abhinav",
+  "status": "discontinued",
+  "note": "Sign-up page: 'CoinFox has been discontinued. All CoinFox features are now available on CoinTracking.'",
+  "evidence": [
+    "evidence/coinfox-discontinued.png"
+  ]
+}

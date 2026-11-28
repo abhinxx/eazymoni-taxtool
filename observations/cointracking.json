@@ -1,0 +1,122 @@
+{
+  "kind": "observation",
+  "source": "hands-on, screenshots read by agent",
+  "test_date": "2026-11-28",
+  "tool": "CoinTracking",
+  "url": "https://cointracking.info",
+  "tester": "Louisa",
+  "plan_seen": "7-day trial (banner: 'Trial ends in 7 days! Unlimited imports, 25+ reports')",
+  "import": {
+    "route": "Imports > CSV Import (CoinTracking format)",
+    "file": "imports/cointracking.csv (v2, DD.MM.YYYY dates)",
+    "accepted_first_try": false,
+    "attempts": 3,
+    "tx_imported": 10,
+    "failed_routes": "Universal Import: 0/10, default column mapping puts Trade date on column 1",
+    "errors_shown": "row-level: every rejected row named with reason + summary counts",
+    "minutes": null
+  },
+  "transactions": {
+    "T01": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4565.8
+    },
+    "T02": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.61
+    },
+    "T03": {
+      "type": "buy",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 1436.42
+    },
+    "T04": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4.76
+    },
+    "T05": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.72
+    },
+    "T06": {
+      "type": "staking_reward",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 6.37
+    },
+    "T07": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3017.06
+    },
+    "T08": {
+      "type": "swap",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3977.16
+    },
+    "T09": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 4757.44
+    },
+    "T10": {
+      "type": "sell",
+      "amount_ok": true,
+      "date_ok": true,
+      "eur_value": 3720.19
+    }
+  },
+  "disposals": {
+    "T07": 277.58,
+    "T08": 2540.74,
+    "T09": 780.28,
+    "T10": {
+      "total": -369.34,
+      "taxable": null,
+      "tax_free": null
+    }
+  },
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 754.4,
+      "cost_basis_source": "shown: Realized & Unrealized Gains, Cost 754.40 EUR, avg 75,440.25/unit"
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 17.85,
+      "cost_basis_source": "shown: Realized & Unrealized Gains, Cost 17.85 EUR"
+    },
+    "SOL": {
+      "amount": 0,
+      "cost_basis_eur": 0.0,
+      "cost_basis_source": "hidden (zero balance); audit report: bought 3,977.16, sold 4,757.44"
+    }
+  },
+  "method_shown": "FIFO (selector on gains and audit pages)",
+  "holding_period_split_shown": "partial: Tax-privileged Coins page shows remaining 0.01 BTC and 0.009 ETH as 'Long' today; the T10 split is not shown in captured screens",
+  "tax_report_2025": "not opened (Tax Report 2025 tile visible)",
+  "anomalies": [
+    "Balance table lists SOL as 'Sola Token' (price 0, 30-day trend 9999.99 %): the ticker is mapped to a different coin than Solana. The audit report still values the T08 swap at 3,977.16 (= the ETH side); whether the label affects any later valuation was not verified."
+  ],
+  "evidence": [
+    "evidence/cointracking-audit-report.png",
+    "evidence/cointracking-gains-cost-basis.png",
+    "evidence/cointracking-balances-sol-label.png",
+    "evidence/cointracking-holding-period.png",
+    "evidence/cointracking-universal-import-v2-fails.png",
+    "evidence/cointracking-csv-import-v2-ok.png"
+  ]
+}
