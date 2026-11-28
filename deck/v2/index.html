@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EazyMoni · Do crypto tax tools get it right? · 28 Nov 2026</title>
+<style>
+:root { --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --soft:#f5f5f7; --accent:#2F5BEA; --ok:#1E8E5A; --okSoft:#E3F4EA; --no:#C2412D; --noSoft:#FBE7E3; }
+* { box-sizing:border-box; margin:0; padding:0; }
+@page { size:1920px 1080px; margin:0; }
+html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
+.deck { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform:translate(-50%,-50%) scale(var(--s,1)); transform-origin:center center; }
+.slide { display:none; position:absolute; inset:0; width:1920px; height:1080px; background:#fff; overflow:hidden; }
+.slide.active { display:block; }
+.abs { position:absolute; }
+.h1 { position:absolute; left:160px; top:120px; width:1600px; font-size:104px; font-weight:600; letter-spacing:-0.035em; line-height:1.05; }
+.sub { position:absolute; left:160px; width:1500px; font-size:40px; line-height:1.35; color:var(--muted); letter-spacing:-0.01em; }
+.eyebrow { font-size:28px; font-weight:600; color:var(--accent); }
+.muted { color:var(--muted); }
+.src { position:absolute; left:160px; bottom:56px; font-size:22px; color:var(--muted); }
+.pg { position:absolute; right:160px; bottom:56px; font-size:22px; color:var(--muted); }
+.logo { width:88px; height:88px; border-radius:22px; display:block; }
+.logo.sm { width:64px; height:64px; border-radius:16px; }
+.shot { position:absolute; border-radius:24px; overflow:hidden; border:2px solid var(--line); box-shadow:0 30px 60px rgba(0,0,0,.10); background:#fff; }
+.shot img { width:100%; height:100%; object-fit:cover; object-position:left top; display:block; }
+.cap { position:absolute; font-size:24px; color:var(--muted); line-height:1.35; }
+
+/* 1 title */
+.title-word { left:152px; top:130px; font-size:200px; font-weight:600; letter-spacing:-0.045em; line-height:1; }
+.title-sub { left:160px; top:370px; width:1500px; font-size:64px; font-weight:500; letter-spacing:-0.02em; line-height:1.15; }
+.tools { position:absolute; left:160px; top:660px; width:1600px; display:flex; gap:28px; border-top:2px solid var(--line); padding-top:40px; }
+.tools .t { flex:1; display:flex; align-items:center; gap:20px; }
+.tools .n { font-size:34px; font-weight:600; letter-spacing:-0.02em; }
+.tools .d { font-size:22px; color:var(--muted); margin-top:4px; }
+.tools .t.off { opacity:.45; }
+.title-meta { left:160px; bottom:72px; font-size:28px; color:var(--muted); }
+
+/* 2 problem */
+.scale { position:absolute; left:160px; top:520px; width:1600px; display:flex; gap:24px; }
+.scale .c { flex:1; background:var(--soft); border-radius:24px; padding:36px 40px; height:300px; }
+.scale .c .k { font-size:26px; color:var(--muted); margin-bottom:16px; }
+.scale .c .v { font-size:56px; font-weight:600; letter-spacing:-0.03em; line-height:1.1; }
+.scale .c .ds { font-size:28px; color:var(--muted); margin-top:16px; line-height:1.35; }
+.scale .c.hi { background:var(--accent); color:#fff; }
+.scale .c.hi .k, .scale .c.hi .ds { color:rgba(255,255,255,.88); }
+
+/* 3 what we did */
+.step { position:absolute; top:430px; width:480px; }
+.step .num { width:72px; height:72px; border-radius:36px; background:var(--accent); color:#fff; font-size:34px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-bottom:36px; }
+.step .name { font-size:52px; font-weight:600; letter-spacing:-0.025em; line-height:1.1; margin-bottom:20px; }
+.step .desc { font-size:30px; line-height:1.4; color:var(--muted); }
+.line3 { position:absolute; left:196px; top:466px; width:1120px; height:2px; background:var(--line); }
+.trades { position:absolute; left:160px; top:870px; width:1600px; display:flex; gap:16px; }
+.trades span { font-size:24px; background:var(--soft); border-radius:999px; padding:12px 22px; }
+
+/* 4 results */
+.tbl { position:absolute; left:160px; top:370px; width:1600px; border-collapse:collapse; }
+.tbl th { font-size:24px; font-weight:500; color:var(--muted); text-align:left; padding:0 16px 18px; border-bottom:2px solid var(--ink); }
+.tbl td { font-size:34px; padding:20px 16px; border-bottom:2px solid var(--line); vertical-align:middle; }
+.tbl .tn { display:flex; align-items:center; gap:20px; font-weight:600; letter-spacing:-0.02em; }
+.tbl .c { text-align:center; }
+.yes { display:inline-block; font-size:28px; font-weight:600; color:var(--ok); background:var(--okSoft); border-radius:999px; padding:6px 22px; }
+.nope { display:inline-block; font-size:28px; font-weight:600; color:var(--no); background:var(--noSoft); border-radius:999px; padding:6px 22px; }
+.tm { display:flex; align-items:center; gap:16px; }
+.tm i { display:block; height:14px; border-radius:7px; background:var(--accent); }
+
+/* 5 one-year rule */
+.coins { position:absolute; left:160px; top:500px; width:820px; }
+.coinrow { display:flex; align-items:center; gap:24px; padding:24px 0; border-top:2px solid var(--line); }
+.stack { display:flex; gap:8px; width:190px; flex:none; }
+.coin { width:52px; height:52px; border-radius:26px; background:#F7931A; color:#fff; font-weight:700; font-size:30px; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 -4px 0 rgba(0,0,0,.15); }
+.coinrow.free .coin { background:#d9d9de; color:#fff; }
+.coinrow .tx { font-size:30px; line-height:1.3; white-space:nowrap; }
+.coinrow .tx b { font-weight:600; }
+.coinrow .tag { margin-left:auto; white-space:nowrap; }
+
+/* 6 prices */
+.bars { position:absolute; left:160px; top:400px; width:1600px; }
+.bar { display:flex; align-items:center; height:92px; border-top:2px solid var(--line); }
+.bar .nm { width:300px; display:flex; align-items:center; gap:16px; font-size:30px; font-weight:600; }
+.bar .tr { position:relative; width:1000px; height:48px; display:flex; }
+.bar .a { height:48px; background:#9fb3f2; border-radius:12px 0 0 12px; }
+.bar .b { height:48px; background:var(--accent); border-radius:0 12px 12px 0; }
+.bar.exp .a { background:#e3e3e8; } .bar.exp .b { background:#b9b9c0; }
+.bar .tot { width:300px; text-align:right; font-size:34px; font-weight:600; }
+.bar .tot small { display:block; font-size:22px; font-weight:400; color:var(--muted); }
+.goal { position:absolute; top:-12px; bottom:-12px; border-left:3px dashed var(--ok); }
+
+/* 7 proposal */
+.rule { position:absolute; left:160px; width:880px; height:84px; display:flex; align-items:center; border-top:2px solid var(--line); font-size:32px; }
+.rule .p { width:110px; font-size:48px; font-weight:600; color:var(--accent); letter-spacing:-0.03em; }
+.side { position:absolute; left:1120px; width:640px; background:var(--soft); border-radius:24px; padding:34px 40px; }
+.side .k { font-size:26px; font-weight:600; color:var(--accent); margin-bottom:12px; }
+.side .v { font-size:32px; line-height:1.35; }
+.side .v span { color:var(--muted); }
+
+/* 8 proof */
+.big { position:absolute; font-size:200px; font-weight:600; letter-spacing:-0.05em; line-height:1; color:var(--accent); }
+.term { position:absolute; left:1000px; top:380px; width:760px; background:#1d1d1f; color:#f5f5f7; border-radius:24px; padding:40px 44px; font-family:ui-monospace, "SF Mono", Menlo, monospace; font-size:26px; line-height:1.9; }
+.term .c { color:#8e8e93; } .term .g { color:#7fd3a3; }
+.cta { position:absolute; left:160px; top:860px; width:1600px; border-top:2px solid var(--line); padding-top:34px; display:flex; justify-content:space-between; align-items:baseline; }
+.cta .u { font-size:48px; font-weight:600; letter-spacing:-0.02em; }
+.cta .t { font-size:30px; color:var(--muted); }
+
+.hud { position:fixed; right:24px; bottom:18px; font-size:15px; color:var(--muted); background:rgba(255,255,255,.85); padding:6px 12px; border-radius:8px; opacity:0; transition:opacity .4s; pointer-events:none; }
+.hud.show { opacity:1; }
+@media print {
+  html, body { background:#fff; overflow:visible; height:auto; }
+  .deck { position:static; transform:none !important; width:1920px; height:auto; }
+  .slide { display:block !important; position:relative; page-break-after:always; break-after:page; }
+  .slide:last-child { page-break-after:auto; break-after:auto; }
+  .hud { display:none; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide" data-label="Title">
+  <div class="abs title-word">EazyMoni</div>
+  <div class="abs title-sub">Do crypto tax tools get your taxes right?<br><span class="muted">We tested them with a portfolio where we already know the answer.</span></div>
+  <div class="tools">
+    <div class="t"><img class="logo" src="assets/cointracking.info.png" alt=""><div><div class="n">CoinTracking</div><div class="d">tested</div></div></div>
+    <div class="t"><img class="logo" src="assets/blockpit.io.png" alt=""><div><div class="n">Blockpit</div><div class="d">tested</div></div></div>
+    <div class="t"><img class="logo" src="assets/divly.com.png" alt=""><div><div class="n">Divly</div><div class="d">tested</div></div></div>
+    <div class="t"><img class="logo" src="assets/coinpanda.io.png" alt=""><div><div class="n">Coinpanda</div><div class="d">tested</div></div></div>
+    <div class="t off"><img class="logo" src="assets/coinfox.io.png" alt=""><div><div class="n">Coinfox</div><div class="d">shut down</div></div></div>
+  </div>
+  <div class="abs title-meta">Louisa · Abhinav · LIGHT UP × TUM Blockchain Club · Tax tool track · 28 Nov 2026</div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-label="Problem">
+  <div class="h1">"Good, medium, poor"<br>is not a test.</div>
+  <div class="sub" style="top:390px;">LIGHT UP rates 13 crypto tax tools out of 100 points. The biggest score is a gut feeling.</div>
+  <div class="scale">
+    <div class="c hi"><div class="k">The biggest criterion</div><div class="v">20 of 100 points</div><div class="ds">Is the tax report correct?</div></div>
+    <div class="c"><div class="k">How it is scored today</div><div class="v">Good 20 · medium 10 · poor 0</div><div class="ds">Two testers can give different scores</div></div>
+    <div class="c"><div class="k">What readers want</div><div class="v">61 %</div><div class="ds">say a correct report matters most (LIGHT UP poll, 227 votes)</div></div>
+  </div>
+  <div class="pg">2 / 8</div>
+</section>
+
+<!-- 3 WHAT WE DID -->
+<section class="slide" data-label="What we did">
+  <div class="h1">What we did.</div>
+  <div class="line3"></div>
+  <div class="step" style="left:160px;"><div class="num">1</div><div class="name">One fake portfolio</div><div class="desc">10 crypto trades from LIGHT UP. The correct tax result is known to the cent.</div></div>
+  <div class="step" style="left:720px;"><div class="num">2</div><div class="name">Upload it to every tool</div><div class="desc">Free accounts, stopwatch running, a screenshot of every result.</div></div>
+  <div class="step" style="left:1280px;"><div class="num">3</div><div class="name">Check every number</div><div class="desc">Our code compares what each tool shows with the right answer: 136 checks.</div></div>
+  <div class="trades"><span>3 × buy</span><span>3 × staking reward</span><span>1 × swap ETH → SOL</span><span>3 × sell</span><span class="muted" style="background:none;">Bitcoin, Ethereum, Solana · 2024–2025 · real prices</span></div>
+  <div class="pg">3 / 8</div>
+</section>
+
+<!-- 4 RESULTS -->
+<section class="slide" data-label="Results">
+  <div class="h1" style="font-size:88px;">All four got the basics right.<br><span class="muted">None shows your tax result for free.</span></div>
+  <table class="tbl">
+    <tr><th style="width:480px;">Tool</th><th style="width:380px;">Upload time</th><th class="c">All 10 trades right</th><th class="c">Holdings right</th><th class="c">Tax report free</th></tr>
+    <tr><td><div class="tn"><img class="logo sm" src="assets/cointracking.info.png" alt="">CoinTracking</div></td><td><div class="tm"><i style="width:94px"></i>0:50</div></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="nope">No</span></td></tr>
+    <tr><td><div class="tn"><img class="logo sm" src="assets/divly.com.png" alt="">Divly</div></td><td><div class="tm"><i style="width:107px"></i>0:57</div></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="nope">No</span></td></tr>
+    <tr><td><div class="tn"><img class="logo sm" src="assets/blockpit.io.png" alt="">Blockpit</div></td><td><div class="tm"><i style="width:188px"></i>1:40</div></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="nope">No</span></td></tr>
+    <tr><td><div class="tn"><img class="logo sm" src="assets/coinpanda.io.png" alt="">Coinpanda</div></td><td><div class="tm"><i style="width:240px"></i>2:08</div></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="nope">No</span></td></tr>
+  </table>
+  <div class="abs" style="left:160px;top:900px;width:1600px;font-size:28px;line-height:1.4;"><b>Where we got stuck:</b> <span class="muted">CoinTracking's first upload option rejected the file twice. Divly hides the upload button behind a long list of exchanges.</span></div>
+  <div class="src">Tester stopwatch, average 1:24 · results/COMPARISON.md</div>
+  <div class="pg">4 / 8</div>
+</section>
+
+<!-- 5 ONE-YEAR RULE -->
+<section class="slide" data-label="One-year rule">
+  <div class="h1" style="font-size:88px;">Only one tool shows the<br>one-year rule for free.</div>
+  <div class="sub" style="top:330px;width:820px;font-size:30px;">In Germany, crypto you hold for over a year is tax-free. We sold 0.05 Bitcoin. Part of it was bought over a year earlier, part only 8 months earlier.</div>
+  <div class="coins">
+    <div class="coinrow free"><div class="stack"><div class="coin">₿</div><div class="coin">₿</div></div><div class="tx"><b>0.02 BTC, bought Dec 2024</b><br><span class="muted">held over a year</span></div><div class="tag"><span class="yes" style="color:var(--muted);background:var(--soft);">tax-free</span></div></div>
+    <div class="coinrow"><div class="stack"><div class="coin">₿</div><div class="coin">₿</div><div class="coin">₿</div></div><div class="tx"><b>0.03 BTC, bought Apr 2025</b><br><span class="muted">held 8 months</span></div><div class="tag"><span class="nope">counts for tax</span></div></div>
+    <div class="coinrow" style="border-bottom:2px solid var(--line);font-size:30px;gap:20px;"><img class="logo sm" src="assets/divly.com.png" alt=""><div><b>Divly</b> taxes only the recent 0.03 BTC <span class="muted">(loss €31.09, exactly right)</span>. The others show both parts lumped together unless you pay.</div></div>
+  </div>
+  <div class="shot" style="left:1060px;top:330px;width:700px;height:285px;"><img src="assets/divly-T10-crop.jpg" alt="Divly showing only coins bought within 365 days are taxed"></div>
+  <div class="cap" style="left:1060px;top:640px;width:700px;">Divly, free account: "only cryptocurrencies acquired within 365 days prior to the sale are subject to taxation"</div>
+  <div class="pg">5 / 8</div>
+</section>
+
+<!-- 6 PRICES -->
+<section class="slide" data-label="Prices">
+  <div class="h1" style="font-size:88px;">Each tool uses its own prices.<br><span class="muted">The totals still match to the cent.</span></div>
+  <div class="sub" style="top:330px;font-size:30px;">Profit from swapping Ethereum into Solana, then selling the Solana. Light = the swap, dark = the sale.</div>
+  <div class="bars" id="bars"></div>
+  <div class="abs" style="left:160px;top:900px;width:1600px;font-size:30px;line-height:1.4;">Checking each price within 1 % marks <b>every</b> tool wrong. Checking the total marks every tool <b style="color:var(--ok);">right</b>. <span class="muted">So our test checks totals.</span></div>
+  <div class="pg">6 / 8</div>
+</section>
+
+<!-- 7 PROPOSAL -->
+<section class="slide" data-label="Proposal">
+  <div class="h1" style="font-size:88px;">Our proposal: six checks<br>instead of a gut feeling.</div>
+  <div class="abs" style="left:160px;top:330px;font-size:26px;color:var(--muted);">"Is the tax report correct?" 20 points</div>
+  <div class="rule" style="top:380px;"><div class="p">5</div>Profit on coins held under a year is right</div>
+  <div class="rule" style="top:464px;"><div class="p">4</div>Coins held over a year are tax-free</div>
+  <div class="rule" style="top:548px;"><div class="p">4</div>A swap counts as a sale</div>
+  <div class="rule" style="top:632px;"><div class="p">3</div>Staking rewards counted as income</div>
+  <div class="rule" style="top:716px;"><div class="p">2</div>€1,000 limit applied correctly</div>
+  <div class="rule" style="top:800px;border-bottom:2px solid var(--line);"><div class="p">2</div>Every sale traceable</div>
+  <div class="side" style="top:330px;"><div class="k">It catches mistakes</div><div class="v">We fed it 7 fake reports with one planted error each. The correct one scores <b>20</b>, every wrong one less, down to <b>9</b>.</div></div>
+  <div class="side" style="top:600px;"><div class="k">Better weights for beginners</div><div class="v">Correct report 20 → <b>25</b> points<br>Price 14 → <b>9</b> points<br><span>Total stays 100</span></div></div>
+  <div class="src">Also: a measured upload test (10 points) · proposal/ in the repo</div>
+  <div class="pg">7 / 8</div>
+</section>
+
+<!-- 8 PROOF -->
+<section class="slide" data-label="Proof">
+  <div class="h1" style="font-size:88px;">Another team reran it.<br><span class="muted">Same numbers.</span></div>
+  <div class="big" style="left:150px;top:390px;">6 min</div>
+  <div class="abs" style="left:160px;top:610px;width:760px;font-size:32px;line-height:1.4;">Arhan Alp from team To_the_moon cloned our repo and got every number again. <b>0 differences.</b></div>
+  <div class="term"><div><span class="c">$</span> git clone eazymoni-taxtool</div><div><span class="c">$</span> python3 code/check.py</div><div class="g">  fake reports: 20 16 17 9 18 9 14</div><div><span class="c">$</span> python3 code/compare.py</div><div class="g">  136 checks written</div></div>
+  <div class="cta"><div class="u">github.com/abhinxx/eazymoni-taxtool</div><div class="t">Louisa · Abhinav · Thank you</div></div>
+</section>
+
+</main>
+<div class="hud" id="hud"></div>
+<script>
+const B=[["Correct answer",null,2414.55,906.47,1],["CoinTracking","cointracking.info",2540.74,780.28],["Blockpit","blockpit.io",2530.21,790.81],["Divly","divly.com",2518.42,802.60],["Coinpanda","coinpanda.io",2401.22,919.80]];
+const W=1000, max=3321.02*1.08, f=v=>'€'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('bars').innerHTML=B.map(([n,l,a,b,e],k)=>`<div class="bar${e?' exp':''}"${k===B.length-1?' style="border-bottom:2px solid var(--line)"':''}>
+ <div class="nm">${l?`<img class="logo sm" style="width:48px;height:48px;border-radius:12px" src="assets/${l}.png" alt="">`:''}${n}</div>
+ <div class="tr"><div class="a" style="width:${a/max*W}px"></div><div class="b" style="width:${b/max*W}px"></div><div class="goal" style="left:${3321.02/max*W}px"></div></div>
+ <div class="tot">${f(a+b)}<small>${f(a)} + ${f(b)}</small></div></div>`).join('');
+const slides=[...document.querySelectorAll('.slide')], hud=document.getElementById('hud'); let i=0, t;
+function fit(){document.querySelector('.deck').style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+ hud.textContent=`${i+1} / ${slides.length} · ${slides[i].dataset.label}`;hud.classList.add('show');clearTimeout(t);t=setTimeout(()=>hud.classList.remove('show'),1400);history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX<innerWidth/3?i-1:i+1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
