@@ -1,0 +1,11 @@
+Timestamp (UTC),Type,Sent Amount,Sent Currency,Received Amount,Received Currency,Fee Amount,Fee Currency,Net Worth Amount,Net Worth Currency,Label,Description,TxHash
+2024-12-02 10:00:00,Trade,4565.80,EUR,0.05,BTC,,,4565.80,EUR,,T01,
+2025-04-15 10:00:00,Trade,3017.61,EUR,0.04,BTC,,,3017.61,EUR,,T02,
+2025-04-15 11:00:00,Trade,1436.42,EUR,1.0,ETH,,,1436.42,EUR,,T03,
+2025-05-01 00:00:00,Receive,,,0.003,ETH,,,4.89,EUR,Staking,T04,
+2025-13-01 00:00:00,Receive,,,0.003,ETH,,,6.64,EUR,Staking,T05,
+2025-07-01 00:00:00,Receive,,,0.003,ETH,,,6.18,EUR,Staking,T06,
+2025-07-15 10:00:00,Trade,0.03,BTC,3017.06,EUR,,,3017.06,EUR,,T07,
+2025-08-15 10:00:00,Trade,1.0,ETH,23.76701845,SOL,,,3850.97,EUR,,T08,
+2025-09-15 10:00:00,Trade,23.76701845,SOL,4757.44,EUR,,,4757.44,EUR,,T09,
+2025-12-15 10:00:00,Trade,0.05,BTC,3720.19,EUR,,,3720.19,EUR,,T10,

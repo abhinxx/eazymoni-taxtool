@@ -1,0 +1,11 @@
+id,date_utc,account,type,sent_amount,sent_asset,received_amount,received_asset,eur_value,note
+T01,2024-12-02T10:00:00Z,Exchange A,buy,4565.80,EUR,0.05,BTC,4565.80,
+T02,2025-04-15T10:00:00Z,Exchange A,buy,3017.61,EUR,0.04,BTC,3017.61,
+T03,2025-04-15T11:00:00Z,Exchange A,buy,1436.42,EUR,1.0,ETH,1436.42,
+T04,2025-05-01T00:00:00Z,Exchange A,staking_reward,,,0.003,ETH,4.89,
+T05,2025-06-01T00:00:00Z,Exchange A,staking_reward,,,0.003,ETH,6.64,
+T06,2025-07-01T00:00:00Z,Exchange A,staking_reward,,,0.003,ETH,6.18,
+T07,2025-07-15T10:00:00Z,Exchange A,sell,0.03,BTC,3017.06,EUR,3017.06,
+T08,2025-08-15T10:00:00Z,Exchange A,swap,1.0,ETH,23.76701845,SOL,3850.97,
+T09,2025-09-15T10:00:00Z,Exchange A,sell,23.76701845,SOL,4757.44,EUR,4757.44,
+T10,2025-12-15T10:00:00Z,Exchange A,sell,0.05,BTC,3720.19,EUR,3720.19,

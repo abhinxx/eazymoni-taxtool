@@ -1,0 +1,72 @@
+
+=== reports/synthetic/01-correct.json  [SYNTHETIC 01-correct, synthetic (code/taxcalc.py)]
+     5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
+     4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
+     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 20/20
+
+=== reports/synthetic/02-swap-tax-neutral.json  [SYNTHETIC 02-swap-tax-neutral, synthetic (code/taxcalc.py)]
+     5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
+     4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
+     0/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: wrong: T08 missing (swap treated as tax-neutral); T09 3321.02
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 16/20
+
+=== reports/synthetic/03-staking-missing.json  [SYNTHETIC 03-staking-missing, synthetic (code/taxcalc.py)]
+     5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
+     4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
+     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     0/3  R4 staking income 17.71, taxable 0 (< EUR 256): missing: staking income not reported
+     2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 17/20
+
+=== reports/synthetic/04-holding-rule-ignored.json  [SYNTHETIC 04-holding-rule-ignored, synthetic (code/taxcalc.py)]
+     0/5  R1 gains held <= 1 year (EUR 3,567.51): wrong: 3229.27
+     0/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): wrong: tax-free loss offset against taxable gains
+     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: 3229.27
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 9/20
+
+=== reports/synthetic/05-freigrenze-as-allowance.json  [SYNTHETIC 05-freigrenze-as-allowance, synthetic (code/taxcalc.py)]
+     5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
+     4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
+     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: limit applied as an allowance (only excess taxed)
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 18/20
+
+=== reports/synthetic/06-lifo.json  [SYNTHETIC 06-lifo, synthetic (code/taxcalc.py)]
+     0/5  R1 gains held <= 1 year (EUR 3,567.51): wrong: 4059.72
+     0/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): wrong: -676.49
+     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: 4059.72
+     2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
+  REPORT QUALITY: 9/20
+
+=== reports/synthetic/07-summary-only.json  [SYNTHETIC 07-summary-only, synthetic (code/taxcalc.py)]
+     5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
+     4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
+     0/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: not shown (no per-sale list)
+     3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
+     2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
+     0/2  R6 traceable: each sale lists lots with date, cost, proceeds: not shown
+  REPORT QUALITY: 14/20
+
+=== SUMMARY
+  reports/synthetic/01-correct.json                          20/20  
+  reports/synthetic/02-swap-tax-neutral.json                 16/20  
+  reports/synthetic/03-staking-missing.json                  17/20  
+  reports/synthetic/04-holding-rule-ignored.json              9/20  
+  reports/synthetic/05-freigrenze-as-allowance.json          18/20  
+  reports/synthetic/06-lifo.json                              9/20  
+  reports/synthetic/07-summary-only.json                     14/20  

@@ -1,0 +1,124 @@
+{
+  "tax_year": 2025,
+  "method": "FIFO, one account, no fees",
+  "private_sales_section_23": {
+    "gain_within_one_year_eur": "3567.51",
+    "gain_after_one_year_tax_free_eur": "-338.24",
+    "freigrenze_eur": "1000",
+    "taxable_eur": "3567.51"
+  },
+  "other_income_section_22_no_3": {
+    "staking_income_eur": "17.71",
+    "freigrenze_eur": "256",
+    "taxable_eur": "0.00"
+  },
+  "holdings_31_12_2025": {
+    "BTC": {
+      "amount": "0.01",
+      "cost_basis_eur": "754.40"
+    },
+    "ETH": {
+      "amount": "0.009",
+      "cost_basis_eur": "17.71"
+    },
+    "SOL": {
+      "amount": "0",
+      "cost_basis_eur": "0.00"
+    }
+  },
+  "disposals": [
+    {
+      "id": "T07",
+      "date": "2025-07-15",
+      "type": "sell",
+      "asset": "BTC",
+      "amount": "0.03",
+      "lots": [
+        {
+          "acquired": "2024-12-02",
+          "amount": "0.03",
+          "cost_eur": "2739.48",
+          "proceeds_eur": "3017.06",
+          "gain_eur": "277.58",
+          "held_over_one_year": false
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "date": "2025-08-15",
+      "type": "swap",
+      "asset": "ETH",
+      "amount": "1.0",
+      "lots": [
+        {
+          "acquired": "2025-04-15",
+          "amount": "1.0",
+          "cost_eur": "1436.42",
+          "proceeds_eur": "3850.97",
+          "gain_eur": "2414.55",
+          "held_over_one_year": false
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "date": "2025-09-15",
+      "type": "sell",
+      "asset": "SOL",
+      "amount": "23.76701845",
+      "lots": [
+        {
+          "acquired": "2025-08-15",
+          "amount": "23.76701845",
+          "cost_eur": "3850.97",
+          "proceeds_eur": "4757.44",
+          "gain_eur": "906.47",
+          "held_over_one_year": false
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "date": "2025-12-15",
+      "type": "sell",
+      "asset": "BTC",
+      "amount": "0.05",
+      "lots": [
+        {
+          "acquired": "2024-12-02",
+          "amount": "0.02",
+          "cost_eur": "1826.32",
+          "proceeds_eur": "1488.08",
+          "gain_eur": "-338.24",
+          "held_over_one_year": true
+        },
+        {
+          "acquired": "2025-04-15",
+          "amount": "0.03",
+          "cost_eur": "2263.21",
+          "proceeds_eur": "2232.11",
+          "gain_eur": "-31.09",
+          "held_over_one_year": false
+        }
+      ]
+    }
+  ],
+  "staking_rewards": [
+    {
+      "id": "T04",
+      "date": "2025-05-01",
+      "eur": "4.89"
+    },
+    {
+      "id": "T05",
+      "date": "2025-06-01",
+      "eur": "6.64"
+    },
+    {
+      "id": "T06",
+      "date": "2025-07-01",
+      "eur": "6.18"
+    }
+  ]
+}

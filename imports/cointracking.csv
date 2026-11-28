@@ -1,0 +1,11 @@
+Type,Buy Amount,Buy Currency,Sell Amount,Sell Currency,Fee,Fee Currency,Exchange,Trade-Group,Comment,Date
+Trade,0.05,BTC,4565.80,EUR,,,Exchange A,,T01,2024-12-02 10:00:00
+Trade,0.04,BTC,3017.61,EUR,,,Exchange A,,T02,2025-04-15 10:00:00
+Trade,1.0,ETH,1436.42,EUR,,,Exchange A,,T03,2025-04-15 11:00:00
+Staking,0.003,ETH,,,,,Exchange A,,T04,2025-05-01 00:00:00
+Staking,0.003,ETH,,,,,Exchange A,,T05,2025-06-01 00:00:00
+Staking,0.003,ETH,,,,,Exchange A,,T06,2025-07-01 00:00:00
+Trade,3017.06,EUR,0.03,BTC,,,Exchange A,,T07,2025-07-15 10:00:00
+Trade,23.76701845,SOL,1.0,ETH,,,Exchange A,,T08,2025-08-15 10:00:00
+Trade,4757.44,EUR,23.76701845,SOL,,,Exchange A,,T09,2025-09-15 10:00:00
+Trade,3720.19,EUR,0.05,BTC,,,Exchange A,,T10,2025-12-15 10:00:00

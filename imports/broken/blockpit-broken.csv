@@ -1,0 +1,11 @@
+Date (UTC);Integration Name;Label;Outgoing Asset;Outgoing Amount;Incoming Asset;Incoming Amount;Fee Asset (optional);Fee Amount (optional);Comment (optional);Trx. ID (optional)
+02.12.2024 10:00:00;Exchange A;Trade;EUR;4565.80;BTC;0.05;;;buy;T01
+15.04.2025 10:00:00;Exchange A;Trade;EUR;3017.61;BTC;0.04;;;buy;T02
+15.04.2025 11:00:00;Exchange A;Trade;EUR;1436.42;ETH;1.0;;;buy;T03
+01.05.2025 00:00:00;Exchange A;Staking;;;ETH;0.003;;;staking_reward;T04
+01.13.2025 00:00:00;Exchange A;Staking;;;ETH;0.003;;;staking_reward;T05
+01.07.2025 00:00:00;Exchange A;Staking;;;ETH;0.003;;;staking_reward;T06
+15.07.2025 10:00:00;Exchange A;Trade;BTC;0.03;EUR;3017.06;;;sell;T07
+15.08.2025 10:00:00;Exchange A;Trade;ETH;1.0;SOL;23.76701845;;;swap;T08
+15.09.2025 10:00:00;Exchange A;Trade;SOL;23.76701845;EUR;4757.44;;;sell;T09
+15.12.2025 10:00:00;Exchange A;Trade;BTC;0.05;EUR;3720.19;;;sell;T10

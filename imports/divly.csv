@@ -1,0 +1,11 @@
+date,time (UTC),transaction_type,label,sent_amount,sent_currency,received_amount,received_currency,fee_amount,fee_currency,tx_hash,custom_description
+2024-12-02,10:00,Trade,,4565.80,EUR,0.05,BTC,,,T01,buy
+2025-04-15,10:00,Trade,,3017.61,EUR,0.04,BTC,,,T02,buy
+2025-04-15,11:00,Trade,,1436.42,EUR,1.0,ETH,,,T03,buy
+2025-05-01,00:00,Deposit,Staking Reward,,,0.003,ETH,,,T04,staking reward
+2025-06-01,00:00,Deposit,Staking Reward,,,0.003,ETH,,,T05,staking reward
+2025-07-01,00:00,Deposit,Staking Reward,,,0.003,ETH,,,T06,staking reward
+2025-07-15,10:00,Trade,,0.03,BTC,3017.06,EUR,,,T07,sell
+2025-08-15,10:00,Trade,,1.0,ETH,23.76701845,SOL,,,T08,swap
+2025-09-15,10:00,Trade,,23.76701845,SOL,4757.44,EUR,,,T09,sell
+2025-12-15,10:00,Trade,,0.05,BTC,3720.19,EUR,,,T10,sell

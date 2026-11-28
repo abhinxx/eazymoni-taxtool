@@ -1,0 +1,126 @@
+{
+  "kind": "report",
+  "tool": "SYNTHETIC 06-lifo",
+  "source": "synthetic (code/taxcalc.py)",
+  "description": "LIFO instead of FIFO (BMF letter of 6 March 2025 requires FIFO).",
+  "settings": {
+    "method": "LIFO"
+  },
+  "section23_gain_within_one_year_eur": 4059.72,
+  "section23_tax_free_gain_eur": -676.49,
+  "section23_taxable_eur": 4059.72,
+  "staking_income_eur": 17.71,
+  "section22_taxable_eur": 0.0,
+  "disposals": [
+    {
+      "id": "T07",
+      "gain_eur": 753.85,
+      "lots": [
+        {
+          "acquired": "2025-04-15",
+          "amount": 0.03,
+          "cost_eur": 2263.21,
+          "proceeds_eur": 3017.06,
+          "gain_eur": 753.85,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "gain_eur": 2409.76,
+      "lots": [
+        {
+          "acquired": "2025-07-01",
+          "amount": 0.003,
+          "cost_eur": 6.18,
+          "proceeds_eur": 11.55,
+          "gain_eur": 5.37,
+          "held_over_one_year": false,
+          "taxable": true
+        },
+        {
+          "acquired": "2025-06-01",
+          "amount": 0.003,
+          "cost_eur": 6.64,
+          "proceeds_eur": 11.55,
+          "gain_eur": 4.91,
+          "held_over_one_year": false,
+          "taxable": true
+        },
+        {
+          "acquired": "2025-05-01",
+          "amount": 0.003,
+          "cost_eur": 4.89,
+          "proceeds_eur": 11.55,
+          "gain_eur": 6.66,
+          "held_over_one_year": false,
+          "taxable": true
+        },
+        {
+          "acquired": "2025-04-15",
+          "amount": 0.991,
+          "cost_eur": 1423.49,
+          "proceeds_eur": 3816.31,
+          "gain_eur": 2392.82,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "gain_eur": 906.47,
+      "lots": [
+        {
+          "acquired": "2025-08-15",
+          "amount": 23.76701845,
+          "cost_eur": 3850.97,
+          "proceeds_eur": 4757.44,
+          "gain_eur": 906.47,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "gain_eur": -686.85,
+      "lots": [
+        {
+          "acquired": "2025-04-15",
+          "amount": 0.01,
+          "cost_eur": 754.4,
+          "proceeds_eur": 744.04,
+          "gain_eur": -10.36,
+          "held_over_one_year": false,
+          "taxable": true
+        },
+        {
+          "acquired": "2024-12-02",
+          "amount": 0.04,
+          "cost_eur": 3652.64,
+          "proceeds_eur": 2976.15,
+          "gain_eur": -676.49,
+          "held_over_one_year": true,
+          "taxable": false
+        }
+      ]
+    }
+  ],
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 913.16
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 12.93
+    },
+    "SOL": {
+      "amount": 0.0,
+      "cost_basis_eur": 0.0
+    }
+  }
+}

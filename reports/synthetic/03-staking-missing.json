@@ -1,0 +1,99 @@
+{
+  "kind": "report",
+  "tool": "SYNTHETIC 03-staking-missing",
+  "source": "synthetic (code/taxcalc.py)",
+  "description": "Staking rewards not reported as income.",
+  "settings": {
+    "staking_income": false
+  },
+  "section23_gain_within_one_year_eur": 3567.51,
+  "section23_tax_free_gain_eur": -338.24,
+  "section23_taxable_eur": 3567.51,
+  "staking_income_eur": 0.0,
+  "section22_taxable_eur": 0.0,
+  "disposals": [
+    {
+      "id": "T07",
+      "gain_eur": 277.58,
+      "lots": [
+        {
+          "acquired": "2024-12-02",
+          "amount": 0.03,
+          "cost_eur": 2739.48,
+          "proceeds_eur": 3017.06,
+          "gain_eur": 277.58,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "gain_eur": 2414.55,
+      "lots": [
+        {
+          "acquired": "2025-04-15",
+          "amount": 1.0,
+          "cost_eur": 1436.42,
+          "proceeds_eur": 3850.97,
+          "gain_eur": 2414.55,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "gain_eur": 906.47,
+      "lots": [
+        {
+          "acquired": "2025-08-15",
+          "amount": 23.76701845,
+          "cost_eur": 3850.97,
+          "proceeds_eur": 4757.44,
+          "gain_eur": 906.47,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "gain_eur": -369.33,
+      "lots": [
+        {
+          "acquired": "2024-12-02",
+          "amount": 0.02,
+          "cost_eur": 1826.32,
+          "proceeds_eur": 1488.08,
+          "gain_eur": -338.24,
+          "held_over_one_year": true,
+          "taxable": false
+        },
+        {
+          "acquired": "2025-04-15",
+          "amount": 0.03,
+          "cost_eur": 2263.21,
+          "proceeds_eur": 2232.11,
+          "gain_eur": -31.09,
+          "held_over_one_year": false,
+          "taxable": true
+        }
+      ]
+    }
+  ],
+  "holdings_31_12": {
+    "BTC": {
+      "amount": 0.01,
+      "cost_basis_eur": 754.4
+    },
+    "ETH": {
+      "amount": 0.009,
+      "cost_basis_eur": 0.0
+    },
+    "SOL": {
+      "amount": 0.0,
+      "cost_basis_eur": 0.0
+    }
+  }
+}
