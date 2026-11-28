@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EazyMoni · Same ten trades, one known answer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --paper:#f5f2ea; --paper-2:#ece7da; --line:#d9d2c1; --ink:#1d1c19; --ink-2:#55524a; --ink-3:#8a8579;
+  --tick:#2d6a4f; --tick-soft:#dcebe2; --red:#a8432f; --red-soft:#f3ddd6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2925}
+body{font-family:var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1440px;height:810px;position:relative;transform-origin:center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:72px 88px 64px;display:none;flex-direction:column;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 39px,rgba(29,28,25,.035) 39px 40px)}
+.slide.on{display:flex}
+.kicker{font-size:15px;color:var(--ink-3);letter-spacing:.01em;margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.kicker b{color:var(--tick);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:64px;line-height:1.08;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.12;margin-bottom:12px;max-width:1100px}
+.lede{font-size:21px;line-height:1.5;color:var(--ink-2);max-width:900px}
+.foot{position:absolute;left:88px;right:88px;bottom:28px;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3)}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:40px}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:24px}
+.num{font-family:var(--serif);font-size:56px;line-height:1;font-weight:500}
+.small{font-size:14px;color:var(--ink-3);line-height:1.45}
+.tick{color:var(--tick);font-weight:600}
+.cross{color:var(--red);font-weight:600}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(40,35,20,.08)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.cap{font-size:13px;color:var(--ink-3);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th{font-weight:500;color:var(--ink-3);font-size:14px;text-align:left;padding:0 14px 12px;border-bottom:1px solid var(--ink)}
+td{padding:16px 14px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+.tool{font-family:var(--serif);font-size:22px}
+.pill{display:inline-block;font-size:14px;padding:3px 10px;border-radius:999px}
+.pill.g{background:var(--tick-soft);color:var(--tick)} .pill.r{background:var(--red-soft);color:var(--red)} .pill.n{background:var(--paper-2);color:var(--ink-2)}
+/* slide 1 */
+.title-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;flex:1}
+.ledger{font-size:15px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.ledger div{display:grid;grid-template-columns:44px 96px 1fr 100px;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ledger div:last-child{border:0}
+.ledger .id{color:var(--ink-3)} .ledger .v{text-align:right}
+.ledger .hl{background:var(--tick-soft);margin:0 -24px;padding:7px 24px;border:0;color:var(--tick);font-weight:600}
+/* T10 split */
+.split{display:flex;height:96px;border-radius:10px;overflow:hidden;margin:18px 0 10px;border:1px solid var(--ink)}
+.split>div{display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-size:16px}
+.split .free{flex:2;background:var(--paper-2);color:var(--ink-2)}
+.split .tax{flex:3;background:var(--tick);color:#fff}
+.split b{font-family:var(--serif);font-size:30px;font-weight:500}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:40px}
+.step{position:relative;padding:22px 20px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;margin-right:28px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:1px;background:var(--ink)}
+.step .who{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.step .what{font-family:var(--serif);font-size:23px;line-height:1.2;margin-bottom:8px}
+.step code{font-size:13px;color:var(--tick)}
+.step.human{background:var(--paper-2)}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.bar{display:grid;grid-template-columns:170px 1fr 120px;align-items:center;gap:20px;font-size:17px}
+.track{height:40px;display:flex;position:relative}
+.seg{height:100%;display:flex;align-items:center;padding-left:12px;font-size:14px;white-space:nowrap;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.seg.a{background:var(--ink);color:#f5f2ea}
+.seg.b{background:var(--tick);color:#fff}
+.bar.exp .seg.a{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.bar.exp .seg.b{background:transparent;border:1.5px solid var(--tick);border-left:0;color:var(--tick)}
+.endline{position:absolute;top:-10px;bottom:-10px;border-left:1.5px dashed var(--red)}
+.legend{display:flex;gap:24px;font-size:14px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px}
+.timebar{height:14px;background:var(--ink);border-radius:2px}
+/* proposal */
+.rules{display:flex;flex-direction:column;gap:8px}
+.rule{display:grid;grid-template-columns:44px 1fr 40px;gap:12px;align-items:center;font-size:17px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rule .k{font-size:13px;color:var(--ink-3)}
+.rule .p{text-align:right;font-family:var(--serif);font-size:22px}
+.pts{display:flex;height:12px;gap:2px;margin-top:4px}
+.pts i{flex:1;background:var(--tick);border-radius:1px}
+.syn{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:150px;margin-top:12px}
+.syn div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--ink-3);text-align:center;height:100%}
+.syn span{width:100%;background:var(--ink);border-radius:3px 3px 0 0;margin-bottom:6px}
+.syn span.ok{background:var(--tick)}
+.syn b{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:500}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px}
+.term{background:#1d1c19;color:#e9e4d6;border-radius:12px;padding:22px 26px;line-height:1.8}
+.term .c{color:#8a8579} .term .ok{color:#8fc5a6}
+/* nav */
+#nav{position:fixed;bottom:14px;right:18px;display:flex;gap:6px;align-items:center;font-size:13px;color:#bdb6a5;user-select:none}
+#nav button{background:rgba(255,255,255,.08);color:#e9e4d6;border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+@media print{
+  @page{size:1440px 810px;margin:0}
+  html,body{background:none;overflow:visible;height:auto}
+  #viewport{position:static;display:block} #deck{transform:none!important;height:auto}
+  .slide{display:flex!important;position:relative;width:1440px;height:810px;page-break-after:always;break-after:page}
+  #nav{display:none}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker"><b>EazyMoni</b> Louisa · Abhinav · Tax tool track, Focus B · 28.11.2026</div>
+  <div class="title-wrap">
+    <div>
+      <h1>Same ten trades.<br>One known answer.<br>Four tax tools.</h1>
+      <p class="lede" style="margin-top:28px">We imported LIGHT UP's sample portfolio into every tool, ran 136 checks against the expected tax result, and turned "good, medium, poor" into a test anyone can repeat.</p>
+    </div>
+    <div class="ledger">
+      <div><span class="id">T01</span><span>02.12.2024</span><span>Buy 0.05 BTC</span><span class="v">4,565.80</span></div>
+      <div><span class="id">T02</span><span>15.04.2025</span><span>Buy 0.04 BTC</span><span class="v">3,017.61</span></div>
+      <div><span class="id">T03</span><span>15.04.2025</span><span>Buy 1.0 ETH</span><span class="v">1,436.42</span></div>
+      <div><span class="id">T04–06</span><span>May–Jul</span><span>Staking 3 × 0.003 ETH</span><span class="v">17.71</span></div>
+      <div><span class="id">T07</span><span>15.07.2025</span><span>Sell 0.03 BTC</span><span class="v">3,017.06</span></div>
+      <div><span class="id">T08</span><span>15.08.2025</span><span>Swap 1 ETH → SOL</span><span class="v">3,850.97</span></div>
+      <div><span class="id">T09</span><span>15.09.2025</span><span>Sell all SOL</span><span class="v">4,757.44</span></div>
+      <div class="hl"><span>T10</span><span>15.12.2025</span><span>Sell 0.05 BTC</span><span class="v">3,720.19</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/abhinxx/eazymoni-taxtool</span><span>EUR · synthetic trades, real Kraken prices</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">An example from our test</div>
+  <h2>T10 sells 0.05 BTC at a loss. How much of that loss counts for tax?</h2>
+  <div class="row grow" style="margin-top:20px;align-items:flex-start">
+    <div style="flex:1">
+      <div class="split">
+        <div class="free"><span>0.02 BTC bought Dec 2024 · held &gt; 1 year</span><b>−338.24 tax-free</b></div>
+        <div class="tax"><span>0.03 BTC bought Apr 2025 · held 8 months</span><b>−31.09 taxable</b></div>
+      </div>
+      <p class="small">German one-year rule, FIFO. The tax-free loss cannot be offset against other gains.</p>
+      <table style="margin-top:28px">
+        <tr><th>Tool, free version</th><th class="r">T10 shown as</th><th class="r">One-year split</th></tr>
+        <tr><td class="tool">Divly</td><td class="r">−31.09</td><td class="r"><span class="pill g">shown</span></td></tr>
+        <tr><td class="tool">CoinTracking</td><td class="r">−369.34</td><td class="r"><span class="pill n">not shown</span></td></tr>
+        <tr><td class="tool">Blockpit</td><td class="r">−369.34</td><td class="r"><span class="pill n">not shown</span></td></tr>
+        <tr><td class="tool">Coinpanda</td><td class="r">−369.34</td><td class="r"><span class="pill n">not shown</span></td></tr>
+      </table>
+    </div>
+    <div style="width:560px">
+      <div class="shot" style="height:420px"><img src="../evidence/divly-T10-holding-rule.png" alt="Divly T10 tax calculation"></div>
+      <div class="cap">Divly, free: "only cryptocurrencies acquired within 365 days prior to the sale are subject to taxation"</div>
+    </div>
+  </div>
+  <div class="foot"><span>evidence/divly-T10-holding-rule.png</span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">How the test works</div>
+  <h2>People test, code checks.</h2>
+  <p class="lede">Every number on the next slides comes from a tester's screenshot and is compared by one command against the official expected result.</p>
+  <div class="flow">
+    <div class="step"><div class="who">LIGHT UP</div><div class="what">Sample dataset</div><div class="small">10 trades, expected result for 2025</div></div>
+    <div class="step"><div class="who">Code</div><div class="what">Convert per tool</div><code>convert.py</code></div>
+    <div class="step human"><div class="who">Louisa, Abhinav</div><div class="what">Import, time, screenshot</div><div class="small">free accounts, e-mail only</div></div>
+    <div class="step"><div class="who">Repo</div><div class="what">One file per tool</div><code>observations/*.json</code></div>
+    <div class="step"><div class="who">Code</div><div class="what">136 checks</div><code>compare.py</code></div>
+  </div>
+  <div class="row" style="margin-top:44px">
+    <div class="card" style="flex:1"><div class="num">4</div><div class="small" style="margin-top:8px">tools tested: CoinTracking, Blockpit, Divly, Coinpanda. Coinfox is discontinued.</div></div>
+    <div class="card" style="flex:1"><div class="num">19</div><div class="small" style="margin-top:8px">screenshots as evidence, personal data blurred</div></div>
+    <div class="card" style="flex:1"><div class="num">0</div><div class="small" style="margin-top:8px">accounts an agent logged into</div></div>
+  </div>
+  <div class="foot"><span>Rules written before any tool was opened · git history</span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Results</div>
+  <h2>All four get the trades and holdings right. None shows the tax result for free.</h2>
+  <table style="margin-top:24px">
+    <tr><th>Tool</th><th>Import time</th><th></th><th class="r">Transactions</th><th class="r">Holdings and cost basis 31.12.</th><th class="r">Tax report 2025</th></tr>
+    <tr><td class="tool">CoinTracking</td><td>0:50</td><td style="width:220px"><div class="timebar" style="width:39%"></div></td><td class="r tick">10 / 10</td><td class="r tick">3 / 3</td><td class="r"><span class="pill r">paid</span></td></tr>
+    <tr><td class="tool">Divly</td><td>0:57</td><td><div class="timebar" style="width:45%"></div></td><td class="r tick">10 / 10</td><td class="r tick">3 / 3</td><td class="r"><span class="pill r">paid</span></td></tr>
+    <tr><td class="tool">Blockpit</td><td>1:40</td><td><div class="timebar" style="width:78%"></div></td><td class="r tick">10 / 10</td><td class="r tick">3 / 3</td><td class="r"><span class="pill r">paid</span></td></tr>
+    <tr><td class="tool">Coinpanda</td><td>2:08</td><td><div class="timebar" style="width:100%"></div></td><td class="r tick">10 / 10</td><td class="r tick">3 / 3</td><td class="r"><span class="pill r">paid</span></td></tr>
+  </table>
+  <div class="row" style="margin-top:28px;gap:24px">
+    <div class="card" style="flex:1"><b>Where beginners got stuck</b><p class="small" style="margin-top:8px">CoinTracking's first-listed Universal Import rejected all 10 rows twice; CSV Import worked. Divly hides the generic upload behind exchange importers.</p></div>
+    <div class="card" style="flex:1"><b>Oddities</b><p class="small" style="margin-top:8px">CoinTracking labels SOL "Sola Token". Coinpanda shows a cost basis of €12,267 for a €3,028 portfolio.</p></div>
+    <div class="card" style="flex:1"><b>Holdings check</b><p class="small" style="margin-top:8px">BTC 0.01 at €754.40, ETH 0.009 at about €17.71, SOL 0 in every tool, which shows FIFO in every tool.</p></div>
+  </div>
+  <div class="foot"><span>Average import 1:24, tester stopwatch · results/COMPARISON.md</span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">What the pilot taught us</div>
+  <h2>The 1 % rule marks every tool wrong. The totals say they are right.</h2>
+  <p class="lede">Each tool prices the ETH→SOL swap with its own minute price. That moves gain between T08 and T09, but their sum cannot change.</p>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>T08 gain, the swap</span><span><i style="background:var(--tick)"></i>T09 gain, selling the SOL</span><span><i style="border-left:1.5px dashed var(--red);width:1px"></i>expected total 3,321.02</span></div>
+  <div class="row" style="margin-top:22px;gap:24px">
+    <div class="card" style="flex:1;padding:18px 24px"><span class="cross">Strict 1 % per figure:</span> 6, 7, 7 and 9 of 10 transactions right</div>
+    <div class="card" style="flex:1;padding:18px 24px"><span class="tick">Totals rule:</span> 10 of 10 in every tool · staking €17.74 to €17.85 vs €17.71</div>
+  </div>
+  <div class="foot"><span>Revision documented in proposal/ · results/COMPARISON.md section 4</span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">The paywall</div>
+  <h2>The 20 heaviest points cannot be tested with a free account.</h2>
+  <div class="row grow" style="margin-top:20px">
+    <div style="flex:1">
+      <div class="shot" style="height:340px"><img src="../evidence/blockpit-report-locked.png" alt="Blockpit report locked"></div>
+      <div class="cap">Blockpit, licence FREE: every tax section locked</div>
+    </div>
+    <div style="flex:1">
+      <div class="shot" style="height:340px"><img src="../evidence/divly-report-paywalled.png" alt="Divly report blurred" style="object-position:center top"></div>
+      <div class="cap">Divly: §23 and §22 totals blurred until you pay</div>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:22px">So we split the test. The free check (transactions, holdings, cost basis) runs now. The report test is ready for LIGHT UP to run with one licence per tool.</p>
+  <div class="foot"><span>evidence/blockpit-report-locked.png · evidence/divly-report-paywalled.png</span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Our proposal</div>
+  <h2>From "good, medium, poor" to six rules with a known answer.</h2>
+  <div class="row grow" style="margin-top:18px;gap:56px">
+    <div style="flex:1.1">
+      <div class="small" style="margin-bottom:6px">Quality of the tax report, 20 points</div>
+      <div class="rules">
+        <div class="rule"><span class="k">R1</span><span>Short-term gains €3,567.51</span><span class="p">5</span></div>
+        <div class="rule"><span class="k">R2</span><span>One-year rule: T10's 2024 coins tax-free</span><span class="p">4</span></div>
+        <div class="rule"><span class="k">R3</span><span>Swap taxed, T08 + T09 = €3,321.02</span><span class="p">4</span></div>
+        <div class="rule"><span class="k">R4</span><span>Staking income €17.71, below €256</span><span class="p">3</span></div>
+        <div class="rule"><span class="k">R5</span><span>€1,000 is a Freigrenze, not an allowance</span><span class="p">2</span></div>
+        <div class="rule"><span class="k">R6</span><span>Every sale traceable to its purchases</span><span class="p">2</span></div>
+      </div>
+      <div class="small" style="margin-top:18px">Data import, 10 points: methods 3 · sample file recognised 3 · error display 2 · correction 2</div>
+    </div>
+    <div style="flex:1">
+      <div class="small">The test catches every planted mistake (7 synthetic reports)</div>
+      <div class="syn" id="syn"></div>
+      <div class="card" style="margin-top:22px;padding:18px 22px">
+        <b>Weights for beginners</b>
+        <p class="small" style="margin-top:6px">Report quality 20 → 25, cost 14 → 9, total stays 100. In LIGHT UP's poll of 227, 61 % chose a correct report, 12 % price.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>proposal/report-quality-test.md · proposal/data-import-criteria.md</span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Reproducible</div>
+  <h2>Another team reran it in six minutes and got the same numbers.</h2>
+  <div class="row grow" style="margin-top:20px;gap:40px">
+    <div class="term mono" style="flex:1.2">
+      <div><span class="c">$</span> git clone github.com/abhinxx/eazymoni-taxtool</div>
+      <div><span class="c">$</span> python3 code/convert.py <span class="ok">  identical files</span></div>
+      <div><span class="c">$</span> python3 code/check.py   <span class="ok">  20 16 17 9 18 9 14</span></div>
+      <div><span class="c">$</span> python3 code/compare.py <span class="ok">  136 checks written</span></div>
+      <div class="c" style="margin-top:12px">Standard library only. No accounts, no keys.</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="small">Peer check</div><div style="font-family:var(--serif);font-size:26px;margin-top:4px">Passed, 0 discrepancies</div><p class="small" style="margin-top:6px">Arhan Alp, team To_the_moon, 16:41 CET. Expected result byte-identical to LIGHT UP's file, 3 of 3 screenshot spot-checks matched.</p></div>
+      <div class="card"><div class="small">What LIGHT UP gets</div><p style="font-size:17px;line-height:1.5;margin-top:6px">A 20-point report test ready to run, measured import criteria, results for four tools, and a checker that scores any new tool in one command.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/abhinxx/eazymoni-taxtool · results/peer-reproduction.md</span><span>8 / 8</span></div>
+</section>
+
+</div></div>
+<div id="nav"><button id="prev">←</button><span id="count">1 / 8</span><button id="next">→</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const deck=document.getElementById('deck');
+function fit(){const s=Math.min(innerWidth/1440,innerHeight/810);deck.style.transform=`scale(${s})`}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;if(i===4)drawBars();history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0)});
+document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('a'))go(i+1)});
+const B=[["Expected",2414.55,906.47,1],["CoinTracking",2540.74,780.28],["Blockpit",2530.21,790.81],["Divly",2518.42,802.60],["Coinpanda",2401.22,919.80]];
+const max=3321.02*1.12, f=v=>v.toLocaleString('en-US',{minimumFractionDigits:2});
+document.getElementById('bars').innerHTML=B.map(([n,a,b,e])=>`<div class="bar${e?' exp':''}"><span class="tool" style="font-size:19px">${n}</span>
+ <div class="track"><div class="seg a" data-w="${a/max*100}" style="width:0">${f(a)}</div><div class="seg b" data-w="${b/max*100}" style="width:0">${f(b)}</div>
+ <div class="endline" style="left:${3321.02/max*100}%"></div></div><span style="text-align:right">${f(a+b)}</span></div>`).join('');
+function drawBars(){requestAnimationFrame(()=>document.querySelectorAll('.seg').forEach(s=>s.style.width=s.dataset.w+'%'))}
+const S=[["correct",20],["swap tax-neutral",16],["staking missing",17],["one-year rule ignored",9],["Freigrenze as allowance",18],["LIFO",9],["totals only",14]];
+document.getElementById('syn').innerHTML=S.map(([n,v])=>`<div><b>${v}</b><span class="${v===20?'ok':''}" style="height:${v/20*100}px"></span>${n}</div>`).join('');
+if(matchMedia('print').matches||location.search.includes('print')){document.querySelectorAll('.seg').forEach(s=>{s.style.transition='none';s.style.width=s.dataset.w+'%'})}
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
