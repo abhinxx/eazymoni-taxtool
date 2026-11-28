@@ -4,7 +4,7 @@ Do not upload `data/sample/transactions.csv` directly. It is a neutral format th
 
 | Tool | Who | File to upload | Where in the tool (guess from public docs, not yet verified in-app) |
 |---|---|---|---|
-| CoinTracking | Louisa | `imports/cointracking.csv` | Enter Coins → Import → CSV Import (CoinTracking format) |
+| CoinTracking | Louisa | `imports/cointracking.csv` | Imports → search → **CSV Import** (works, 10/10). Not "Universal Import": it maps by column position and fails on defaults |
 | Blockpit | Louisa | `imports/blockpit.csv` (`;` separated) | Add integration → Manual integration → upload template |
 | Divly | Abhinav | `imports/divly.csv` | Wallets → search "Custom upload" → Upload CSV |
 | Coinpanda | Abhinav | `imports/coinpanda.csv` | Add wallet → any wallet → Import file (generic file) |

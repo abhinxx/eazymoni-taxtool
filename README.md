@@ -53,7 +53,7 @@ Procedure (per tool, [step-by-step for testers](HOW-TO-IMPORT.md)):
 
 | Product and version | Evidence and date | Observation | Points and calculation | Limitation |
 |---|---|---|---|---|
-| CoinTracking, free | PENDING, Louisa, 28.11.2026 | | | |
+| CoinTracking, free | observed, Louisa, 28.11.2026, `logs/cointracking.md` | CSV Import: 10/10 recognised incl. staking ("Your import data looks good"). Universal Import: 0/10 on default column mapping. Holdings PENDING | I2 provisional 3/3 (types, amounts, dates match; euro values of T04-T06, T08 not yet checked); I3 2/2 (names row and reason) | minutes and holdings pending |
 | Blockpit, free | PENDING, Louisa, 28.11.2026 | | | |
 | Divly, free | PENDING, Abhinav, 28.11.2026 | | | |
 | Coinpanda, free | PENDING, Abhinav, 28.11.2026 | | | |
