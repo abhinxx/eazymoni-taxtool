@@ -67,7 +67,8 @@ td.r,th.r{text-align:right}
 .bars{display:flex;flex-direction:column;gap:14px;margin-top:24px}
 .bar{display:grid;grid-template-columns:170px 1fr 120px;align-items:center;gap:20px;font-size:17px}
 .track{height:40px;display:flex;position:relative}
-.seg{height:100%;display:flex;align-items:center;padding-left:12px;font-size:14px;white-space:nowrap;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.seg{height:100%;display:flex;align-items:center;padding-left:12px;font-size:14px;white-space:nowrap;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.seg{transition:none}}
 .seg.a{background:var(--ink);color:#f5f2ea}
 .seg.b{background:var(--tick);color:#fff}
 .bar.exp .seg.a{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
@@ -83,16 +84,16 @@ td.r,th.r{text-align:right}
 .rule .p{text-align:right;font-family:var(--serif);font-size:22px}
 .pts{display:flex;height:12px;gap:2px;margin-top:4px}
 .pts i{flex:1;background:var(--tick);border-radius:1px}
-.syn{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:150px;margin-top:12px}
-.syn div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--ink-3);text-align:center;height:100%}
-.syn span{width:100%;background:var(--ink);border-radius:3px 3px 0 0;margin-bottom:6px}
+.syn{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:190px;margin-top:12px}
+.syn div{display:grid;grid-template-rows:1fr auto 32px;justify-items:center;align-items:end;font-size:12px;color:var(--ink-3);text-align:center;height:100%}
+.syn span{align-self:end;width:100%;background:var(--ink);border-radius:3px 3px 0 0;margin-bottom:6px}
 .syn span.ok{background:var(--tick)}
-.syn b{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:500}
+.syn b{align-self:end;font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:500}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px}
 .term{background:#1d1c19;color:#e9e4d6;border-radius:12px;padding:22px 26px;line-height:1.8}
 .term .c{color:#8a8579} .term .ok{color:#8fc5a6}
 /* nav */
-#nav{position:fixed;bottom:14px;right:18px;display:flex;gap:6px;align-items:center;font-size:13px;color:#bdb6a5;user-select:none}
+#nav{position:fixed;bottom:14px;left:18px;opacity:.5;display:flex;gap:6px;align-items:center;font-size:13px;color:#bdb6a5;user-select:none}
 #nav button{background:rgba(255,255,255,.08);color:#e9e4d6;border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
 @media print{
   @page{size:1440px 810px;margin:0}
@@ -276,13 +277,13 @@ td.r,th.r{text-align:right}
 </section>
 
 </div></div>
-<div id="nav"><button id="prev">←</button><span id="count">1 / 8</span><button id="next">→</button></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let i=0;
 const deck=document.getElementById('deck');
 function fit(){const s=Math.min(innerWidth/1440,innerHeight/810);deck.style.transform=`scale(${s})`}
 function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
-  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;if(i===4)drawBars();history.replaceState(null,'','#'+(i+1))}
+  if(i===4)drawBars();history.replaceState(null,'','#'+(i+1))}
 addEventListener('resize',fit);fit();
 addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0)});
 document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
@@ -294,7 +295,7 @@ document.getElementById('bars').innerHTML=B.map(([n,a,b,e])=>`<div class="bar${e
  <div class="endline" style="left:${3321.02/max*100}%"></div></div><span style="text-align:right">${f(a+b)}</span></div>`).join('');
 function drawBars(){requestAnimationFrame(()=>document.querySelectorAll('.seg').forEach(s=>s.style.width=s.dataset.w+'%'))}
 const S=[["correct",20],["swap tax-neutral",16],["staking missing",17],["one-year rule ignored",9],["Freigrenze as allowance",18],["LIFO",9],["totals only",14]];
-document.getElementById('syn').innerHTML=S.map(([n,v])=>`<div><b>${v}</b><span class="${v===20?'ok':''}" style="height:${v/20*100}px"></span>${n}</div>`).join('');
+document.getElementById('syn').innerHTML=S.map(([n,v])=>`<div><b>${v}</b><span class="${v===20?'ok':''}" style="height:${v/20*100}px"></span><i style="font-style:normal;line-height:1.25">${n}</i></div>`).join('');
 if(matchMedia('print').matches||location.search.includes('print')){document.querySelectorAll('.seg').forEach(s=>{s.style.transition='none';s.style.width=s.dataset.w+'%'})}
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
