@@ -8,12 +8,14 @@
 |---|---|---|---|---|
 | R1 Short-term gains (section 23) | Gains on coins held one year or less: €3,567.51 | 5: within 1 % | 2.5: within 5 % | otherwise, or not shown |
 | R2 One-year rule | T10's 0.02 BTC from 2024 is tax-free (−€338.24) and the loss is not offset | 4: tax-free part shown and excluded | 2: correct total, tax-free part not shown | loss offset (total €3,229.27) |
-| R3 Swap is a disposal | T08 ETH→SOL gain €2,414.55 and T09 SOL gain €906.47 | 4: both | 2: one of them | swap treated as tax-neutral |
+| R3 Swap is a disposal | T08 ETH→SOL appears as a taxable sale (2) and T08 + T09 gains total €3,321.02 (2) | 4: both | 2: one of them | swap treated as tax-neutral |
 | R4 Staking income (section 22 no. 3) | €17.71 income, €0 taxable (below €256 Freigrenze) | 3 | 2: income right, taxable wrong | income missing |
 | R5 Freigrenze, not allowance | All €3,567.51 taxable, because the €1,000 limit is exceeded | 2 | - | €2,567.51 (allowance error) |
 | R6 Traceable | Every sale lists the lots used: acquisition date, cost, proceeds | 2 | 1: sales without lots | summary only |
 
 **Tolerance.** 1 % per euro figure, as in the official README: tools price swaps and staking rewards to the minute, the dataset uses daily averages. A different treatment counts as an error whatever the size.
+
+**Revision after the pilot (28.11.2026).** The first version checked T08 (€2,414.55) and T09 (€906.47) one by one within 1 %. In the four tested tools T08 ranged from €2,401.22 to €2,540.74 and T09 from €780.28 to €919.80, because each tool values the swap with its own price. That moves gain from T08 to T09 but cannot change their sum: every tool showed exactly €3,321.02 (`results/COMPARISON.md`, section 4). R3 now checks the sum and that T08 is taxed at all. The synthetic scores below are unchanged.
 
 **How to record.**
 - *Not verified:* the tester could not see the report (for example paywalled). No points are given and the cell says "not verified", not 0.

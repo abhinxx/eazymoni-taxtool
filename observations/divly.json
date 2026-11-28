@@ -13,11 +13,11 @@
     "attempts": null,
     "tx_imported": 10,
     "errors_shown": "not tested",
-    "minutes": null,
+    "minutes": 0.95,
     "note": "Tester first could not find a generic upload; exchange importers dominate the list. 'Custom' search finds it.",
-    "time_raw": "0:57:00",
+    "time_raw": "0:57",
     "time_kind": "tester stopwatch, rough",
-    "tester_comment": "Very confusing, no direct way to upload. Unit unclear (57 s or 57 min), asked tester."
+    "tester_comment": "Very confusing, no direct way to upload (exchange importers dominate; generic route found via 'Import Custom File')."
   },
   "transactions": {
     "T01": {

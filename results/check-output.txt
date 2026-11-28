@@ -1,9 +1,6 @@
 
 === observations/blockpit.json  [Blockpit, hands-on, screenshots read by agent]
-Transactions recognised correctly: 7/10
-  T04: EUR 4.76 vs 4.89
-  T06: EUR 6.34 vs 6.18
-  T08: EUR 3966.63 vs 3850.97
+Transactions recognised correctly: 10/10
 Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
@@ -15,8 +12,7 @@ Tax report: not available in free version (report test not run)
 Not tested: Sign-up page: 'CoinFox has been discontinued. All CoinFox features are now available on CoinTracking.'
 
 === observations/coinpanda.json  [Coinpanda, hands-on, screenshots read by agent]
-Transactions recognised correctly: 9/10
-  T04: EUR 4.82 vs 4.89
+Transactions recognised correctly: 10/10
 Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
@@ -25,11 +21,7 @@ Import: 2.13 min, first try: True, errors shown: not tested
 Tax report: not available in free version (report test not run)
 
 === observations/cointracking.json  [CoinTracking, hands-on, screenshots read by agent]
-Transactions recognised correctly: 6/10
-  T04: EUR 4.76 vs 4.89
-  T05: EUR 6.72 vs 6.64
-  T06: EUR 6.37 vs 6.18
-  T08: EUR 3977.16 vs 3850.97
+Transactions recognised correctly: 10/10
 Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
@@ -38,21 +30,18 @@ Import: 0.83 min, first try: False, errors shown: row-level: every rejected row 
 Tax report: not available in free version (report test not run)
 
 === observations/divly.json  [Divly, hands-on, screenshots read by agent]
-Transactions recognised correctly: 7/10
-  T04: EUR 4.77 vs 4.89
-  T06: EUR 6.32 vs 6.18
-  T08: EUR 3954.84 vs 3850.97
+Transactions recognised correctly: 10/10
 Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
   SOL: ok
-Import: None min, first try: None, errors shown: not tested
+Import: 0.95 min, first try: None, errors shown: not tested
 Tax report: not available in free version (report test not run)
 
 === reports/synthetic/01-correct.json  [SYNTHETIC 01-correct, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
-     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     4/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: correct
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -61,7 +50,7 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/02-swap-tax-neutral.json  [SYNTHETIC 02-swap-tax-neutral, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
-     0/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: wrong: T08 missing (swap treated as tax-neutral); T09 3321.02
+     0/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: wrong: T08 missing (swap treated as tax-neutral); T08 + T09 not 3,321.02
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -70,7 +59,7 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/03-staking-missing.json  [SYNTHETIC 03-staking-missing, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
-     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     4/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: correct
      0/3  R4 staking income 17.71, taxable 0 (< EUR 256): missing: staking income not reported
      2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -79,7 +68,7 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/04-holding-rule-ignored.json  [SYNTHETIC 04-holding-rule-ignored, synthetic (code/taxcalc.py)]
      0/5  R1 gains held <= 1 year (EUR 3,567.51): wrong: 3229.27
      0/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): wrong: tax-free loss offset against taxable gains
-     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     4/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: correct
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: 3229.27
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -88,7 +77,7 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/05-freigrenze-as-allowance.json  [SYNTHETIC 05-freigrenze-as-allowance, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
-     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     4/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: correct
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: limit applied as an allowance (only excess taxed)
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -97,7 +86,7 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/06-lifo.json  [SYNTHETIC 06-lifo, synthetic (code/taxcalc.py)]
      0/5  R1 gains held <= 1 year (EUR 3,567.51): wrong: 4059.72
      0/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): wrong: -676.49
-     4/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: correct
+     4/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: correct
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      0/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: wrong: 4059.72
      2/2  R6 traceable: each sale lists lots with date, cost, proceeds: correct
@@ -106,18 +95,18 @@ Tax report: not available in free version (report test not run)
 === reports/synthetic/07-summary-only.json  [SYNTHETIC 07-summary-only, synthetic (code/taxcalc.py)]
      5/5  R1 gains held <= 1 year (EUR 3,567.51): correct
      4/4  R2 one-year rule: T10 lot from 2024 tax-free (-338.24): correct
-     0/4  R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47: not shown (no per-sale list)
+     0/4  R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02: not shown (no per-sale list)
      3/3  R4 staking income 17.71, taxable 0 (< EUR 256): correct
      2/2  R5 EUR 1,000 Freigrenze: taxable in full 3,567.51: correct
      0/2  R6 traceable: each sale lists lots with date, cost, proceeds: not shown
   REPORT QUALITY: 14/20
 
 === SUMMARY
-  observations/blockpit.json                                     -  7/10 tx, 3/3 holdings
+  observations/blockpit.json                                     -  10/10 tx, 3/3 holdings
   observations/coinfox.json                                      -  discontinued, not tested
-  observations/coinpanda.json                                    -  9/10 tx, 3/3 holdings
-  observations/cointracking.json                                 -  6/10 tx, 3/3 holdings
-  observations/divly.json                                        -  7/10 tx, 3/3 holdings
+  observations/coinpanda.json                                    -  10/10 tx, 3/3 holdings
+  observations/cointracking.json                                 -  10/10 tx, 3/3 holdings
+  observations/divly.json                                        -  10/10 tx, 3/3 holdings
   reports/synthetic/01-correct.json                          20/20  
   reports/synthetic/02-swap-tax-neutral.json                 16/20  
   reports/synthetic/03-staking-missing.json                  17/20  

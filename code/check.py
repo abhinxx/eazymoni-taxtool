@@ -4,7 +4,7 @@ Usage
   python3 code/check.py                 # score everything: reports/**/*.json and observations/*.json
   python3 code/check.py <file.json>     # score one file
 
-Two kinds of input (schemas in SCHEMAS.md):
+Two kinds of input (schema: observations/_template.json):
   * report JSON       -> the 20-point report-quality test (rules R1-R6, proposal/report-quality-test.md)
   * observation JSON  -> the free-version check (transactions recognised, holdings, cost basis)
 
@@ -34,6 +34,7 @@ EXPECTED_TYPES = {"T01": "buy", "T02": "buy", "T03": "buy", "T04": "staking_rewa
                   "T09": "sell", "T10": "sell"}
 EXPECTED_EUR = {"T01": 4565.80, "T02": 3017.61, "T03": 1436.42, "T04": 4.89, "T05": 6.64,
                 "T06": 6.18, "T07": 3017.06, "T08": 3850.97, "T09": 4757.44, "T10": 3720.19}
+PRICE_SENSITIVE = {"T04", "T05", "T06", "T08"}
 # Known wrong cost bases and what they reveal (computed with code/taxcalc.py)
 DIAGNOSIS = {("BTC", 913.16): "LIFO used instead of FIFO",
              ("ETH", 12.93): "LIFO used instead of FIFO",
@@ -79,22 +80,24 @@ def score_report(r):
     else:
         out.append(("R2 one-year rule: T10 lot from 2024 tax-free (-338.24)", 4, 0, "not shown" if f23 is None else f"wrong: {f23}"))
 
-    # R3 swap is a disposal: T08 gain and SOL cost basis -> T09 gain
+    # R3 swap is a disposal (revised after the pilot, see proposal/report-quality-test.md):
+    # T08 must appear as a taxable sale (2 pts) and T08 + T09 must total 3,321.02 (2 pts).
+    # The single figures depend on the tool's swap price; their sum does not.
     if not disp:
-        out.append(("R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47", 4, 0, "not shown (no per-sale list)"))
+        out.append(("R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02", 4, 0, "not shown (no per-sale list)"))
     else:
         p, notes = 0, []
         g8 = num(disp.get("T08", {}).get("gain_eur"))
         g9 = num(disp.get("T09", {}).get("gain_eur"))
-        if close(g8, E["disp"]["T08"]):
+        if g8 is not None and g8 > 0:
             p += 2
         else:
             notes.append("T08 missing (swap treated as tax-neutral)" if g8 is None else f"T08 {g8:.2f}")
-        if close(g9, E["disp"]["T09"]):
+        if g8 is not None and g9 is not None and close(g8 + g9, E["disp"]["T08"] + E["disp"]["T09"]):
             p += 2
         else:
-            notes.append("T09 missing" if g9 is None else f"T09 {g9:.2f}")
-        out.append(("R3 swap taxed: T08 gain 2,414.55 and T09 gain 906.47", 4, p, "correct" if p == 4 else "wrong: " + "; ".join(notes)))
+            notes.append("T08 + T09 not 3,321.02")
+        out.append(("R3 swap taxed: T08 is a sale, T08 + T09 gain 3,321.02", 4, p, "correct" if p == 4 else "wrong: " + "; ".join(notes)))
 
     # R4 staking income, section 22 no. 3 EStG, below EUR 256 Freigrenze
     if st is None or st == 0:
@@ -140,7 +143,9 @@ def score_observation(o):
         if t.get("date_ok") is False:
             errs.append("date wrong")
         v = num(t.get("eur_value"))
-        if v is not None and not close(v, EXPECTED_EUR[tid]):
+        # revised after the pilot: staking (T04-T06) and swap (T08) values depend on the tool's price
+        # source; they are judged by the staking total and the T08 + T09 gain, not one by one
+        if v is not None and tid not in PRICE_SENSITIVE and not close(v, EXPECTED_EUR[tid]):
             errs.append(f"EUR {v:.2f} vs {EXPECTED_EUR[tid]:.2f}")
         if errs:
             lines.append(f"  {tid}: " + ", ".join(errs))

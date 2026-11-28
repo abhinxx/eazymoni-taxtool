@@ -5,7 +5,7 @@
   "tool": "Blockpit",
   "url": "https://app.blockpit.io",
   "tester": "Louisa",
-  "plan_seen": "License FREE on Reports; banner 'Blockpit Plus - Your 14-day free trial is active'",
+  "plan_seen": "FREE licence, but 'Blockpit Plus 14-day free trial' banner active during the test",
   "import": {
     "route": "Manual Integration > upload template",
     "file": "imports/blockpit.csv",

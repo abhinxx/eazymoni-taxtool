@@ -5,7 +5,7 @@
   "tool": "CoinTracking",
   "url": "https://cointracking.info",
   "tester": "Louisa",
-  "plan_seen": "7-day trial (banner: 'Trial ends in 7 days! Unlimited imports, 25+ reports')",
+  "plan_seen": "7-day trial of paid features active during the test ('Trial ends in 7 days')",
   "import": {
     "route": "Imports > CSV Import (CoinTracking format)",
     "file": "imports/cointracking.csv (v2, DD.MM.YYYY dates)",
