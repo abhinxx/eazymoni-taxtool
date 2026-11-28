@@ -86,6 +86,36 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
 .bar .tot small { display:block; font-size:22px; font-weight:400; color:var(--muted); }
 .goal { position:absolute; top:-12px; bottom:-12px; border-left:3px dashed var(--ok); }
 
+
+/* mirror chart */
+.mrow { position:absolute; left:160px; width:1600px; height:150px; border-top:2px solid var(--line); }
+.mrow .lb { position:absolute; left:0; top:26px; width:360px; font-size:30px; font-weight:600; line-height:1.25; }
+.mrow .lb small { display:block; font-size:22px; font-weight:400; color:var(--muted); margin-top:6px; }
+.mrow .ax { position:absolute; left:420px; width:1180px; top:74px; height:2px; background:var(--line); }
+.mrow .zero { position:absolute; top:22px; height:106px; border-left:3px dashed var(--ok); }
+.mrow .dot { position:absolute; top:52px; width:46px; height:46px; margin-left:-23px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.15); background:#fff; }
+.mrow .dv { position:absolute; top:104px; font-size:20px; color:var(--muted); transform:translateX(-50%); white-space:nowrap; }
+.mrow .tk { position:absolute; top:-34px; font-size:20px; color:var(--muted); transform:translateX(-50%); }
+
+/* prices table */
+.ptab { position:absolute; left:160px; top:390px; width:820px; }
+.prow { display:flex; align-items:center; gap:22px; height:96px; border-top:2px solid var(--line); }
+.prow .pnm { font-size:32px; font-weight:600; width:290px; letter-spacing:-0.02em; }
+.prow .pv { font-size:44px; font-weight:600; letter-spacing:-0.03em; width:200px; text-align:right; }
+.prow .pdf { font-size:30px; font-weight:600; margin-left:auto; }
+.why { position:absolute; left:1060px; width:700px; background:var(--soft); border-radius:24px; padding:24px 34px; }
+.why .k { font-size:24px; font-weight:600; color:var(--accent); margin-bottom:8px; }
+.why .v { font-size:27px; line-height:1.38; }
+.why.ok { background:var(--okSoft); } .why.ok .k { color:var(--ok); }
+.why.no { background:var(--noSoft); } .why.no .k { color:var(--no); }
+/* problems grid */
+.pgrid { position:absolute; left:160px; top:300px; width:1600px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.pc { background:var(--soft); border-radius:24px; padding:32px 36px; height:310px; }
+.pc .pn { font-size:56px; font-weight:600; letter-spacing:-0.03em; color:var(--no); line-height:1; }
+.pc .pt { font-size:34px; font-weight:600; letter-spacing:-0.02em; margin-top:18px; line-height:1.15; }
+.pc .pd { font-size:25px; color:var(--muted); line-height:1.4; margin-top:12px; }
+.pc.hi { background:var(--no); color:#fff; } .pc.hi .pn { color:#fff; } .pc.hi .pd { color:rgba(255,255,255,.9); }
+.pc.ok .pn { color:var(--ok); } .pc.ok { background:var(--okSoft); }
 /* 7 proposal */
 .rule { position:absolute; left:160px; width:880px; height:84px; display:flex; align-items:center; border-top:2px solid var(--line); font-size:32px; }
 .rule .p { width:110px; font-size:48px; font-weight:600; color:var(--accent); letter-spacing:-0.03em; }
@@ -139,7 +169,7 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
     <div class="c"><div class="k">How it is scored today</div><div class="v">Good 20 · medium 10 · poor 0</div><div class="ds">Two testers can give different scores</div></div>
     <div class="c"><div class="k">What readers want</div><div class="v">61 %</div><div class="ds">say a correct report matters most (LIGHT UP poll, 227 votes)</div></div>
   </div>
-  <div class="pg">2 / 8</div>
+  <div class="pg">2 / 9</div>
 </section>
 
 <!-- 3 WHAT WE DID -->
@@ -150,7 +180,7 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
   <div class="step" style="left:720px;"><div class="num">2</div><div class="name">Upload it to every tool</div><div class="desc">Free accounts, stopwatch running, a screenshot of every result.</div></div>
   <div class="step" style="left:1280px;"><div class="num">3</div><div class="name">Check every number</div><div class="desc">Our code compares what each tool shows with the right answer: 136 checks.</div></div>
   <div class="trades"><span>3 × buy</span><span>3 × staking reward</span><span>1 × swap ETH → SOL</span><span>3 × sell</span><span class="muted" style="background:none;">Bitcoin, Ethereum, Solana · 2024–2025 · real prices</span></div>
-  <div class="pg">3 / 8</div>
+  <div class="pg">3 / 9</div>
 </section>
 
 <!-- 4 RESULTS -->
@@ -165,7 +195,21 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
   </table>
   <div class="abs" style="left:160px;top:900px;width:1600px;font-size:28px;line-height:1.4;"><b>Where we got stuck:</b> <span class="muted">CoinTracking's first upload option rejected the file twice. Divly hides the upload button behind a long list of exchanges.</span></div>
   <div class="src">Tester stopwatch, average 1:24 · results/COMPARISON.md</div>
-  <div class="pg">4 / 8</div>
+  <div class="pg">4 / 9</div>
+</section>
+
+<!-- 5 PROBLEMS -->
+<section class="slide" data-label="Problems">
+  <div class="h1" style="font-size:88px;">What goes wrong for a beginner.</div>
+  <div class="pgrid">
+    <div class="pc hi"><div class="pn">4 of 4</div><div class="pt">Your tax result is behind a paywall</div><div class="pd">Every tool hides the final tax number until you pay.</div></div>
+    <div class="pc"><div class="pn">2 of 4</div><div class="pt">Uploading your file is confusing</div><div class="pd">CoinTracking's first upload option rejected all 10 trades, twice. Divly hides its upload behind a list of exchanges.</div></div>
+    <div class="pc"><div class="pn">3 of 4</div><div class="pt">The one-year rule is hidden</div><div class="pd">They show one lumped loss of €369.34 instead of splitting the tax-free part from the taxable €31.09.</div></div>
+    <div class="pc"><div class="pn">up to €126</div><div class="pt">Each tool uses its own prices</div><div class="pd">The same swap is valued from &euro;3,838 to &euro;3,977. Fine this year, but it can shift tax between years.</div></div>
+    <div class="pc"><div class="pn">2 of 4</div><div class="pt">Confusing labels</div><div class="pd">CoinTracking calls Solana "Sola Token". Coinpanda shows a "cost basis" of €12,267 for a €3,028 portfolio.</div></div>
+    <div class="pc ok"><div class="pn">4 of 4</div><div class="pt">What worked</div><div class="pd">All trades read correctly, right holdings and right purchase prices at year end.</div></div>
+  </div>
+  <div class="pg">5 / 9</div>
 </section>
 
 <!-- 5 ONE-YEAR RULE -->
@@ -179,16 +223,18 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
   </div>
   <div class="shot" style="left:1060px;top:330px;width:700px;height:285px;"><img src="assets/divly-T10-crop.jpg" alt="Divly showing only coins bought within 365 days are taxed"></div>
   <div class="cap" style="left:1060px;top:640px;width:700px;">Divly, free account: "only cryptocurrencies acquired within 365 days prior to the sale are subject to taxation"</div>
-  <div class="pg">5 / 8</div>
+  <div class="pg">6 / 9</div>
 </section>
 
 <!-- 6 PRICES -->
 <section class="slide" data-label="Prices">
-  <div class="h1" style="font-size:88px;">Each tool uses its own prices.<br><span class="muted">The totals still match to the cent.</span></div>
-  <div class="sub" style="top:330px;font-size:30px;">Profit from swapping Ethereum into Solana, then selling the Solana. Light = the swap, dark = the sale.</div>
-  <div class="bars" id="bars"></div>
-  <div class="abs" style="left:160px;top:900px;width:1600px;font-size:30px;line-height:1.4;">Checking each price within 1 % marks <b>every</b> tool wrong. Checking the total marks every tool <b style="color:var(--ok);">right</b>. <span class="muted">So our test checks totals.</span></div>
-  <div class="pg">6 / 8</div>
+  <div class="h1" style="font-size:84px;">Same trade, four different prices.</div>
+  <div class="sub" style="top:236px;font-size:34px;width:1600px;">You swap 1 Ethereum for Solana on 15 Aug 2025. The tax office asks: <b style="color:var(--ink)">what was your Ethereum worth at that moment?</b></div>
+  <div class="ptab"><div class="prow"><div style="width:52px"></div><div class="pnm">Correct answer</div><div class="pv">&euro;3,851</div><div class="pdf"><span class="muted">reference</span></div></div><div class="prow"><img class="logo sm" style="width:52px;height:52px;border-radius:14px" src="assets/cointracking.info.png" alt=""><div class="pnm">CoinTracking</div><div class="pv">&euro;3,977</div><div class="pdf"><span style="color:var(--no)">+&euro;126</span></div></div><div class="prow"><img class="logo sm" style="width:52px;height:52px;border-radius:14px" src="assets/blockpit.io.png" alt=""><div class="pnm">Blockpit</div><div class="pv">&euro;3,967</div><div class="pdf"><span style="color:var(--no)">+&euro;116</span></div></div><div class="prow"><img class="logo sm" style="width:52px;height:52px;border-radius:14px" src="assets/divly.com.png" alt=""><div class="pnm">Divly</div><div class="pv">&euro;3,955</div><div class="pdf"><span style="color:var(--no)">+&euro;104</span></div></div><div class="prow" style="border-bottom:2px solid var(--line)"><img class="logo sm" style="width:52px;height:52px;border-radius:14px" src="assets/coinpanda.io.png" alt=""><div class="pnm">Coinpanda</div><div class="pv">&euro;3,838</div><div class="pdf"><span class="muted">&minus;&euro;13</span></div></div></div>
+  <div class="why" style="top:390px;"><div class="k">What the tools do</div><div class="v">Each one looks up its own price for that minute. A higher price means more profit today, but your Solana also "cost" more, so less profit when you sell it later.</div></div>
+  <div class="why ok" style="top:600px;"><div class="k">In our test: no harm</div><div class="v">The Solana was sold the same year, so it evens out. Total profit: &euro;3,321.02 in all four.</div></div>
+  <div class="why no" style="top:770px;"><div class="k">Where it hurts</div><div class="v">Keep the Solana into next year, or over a year (tax-free), and the extra profit is taxed now and never evens out.</div></div>
+  <div class="pg">7 / 9</div>
 </section>
 
 <!-- 7 PROPOSAL -->
@@ -204,7 +250,7 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
   <div class="side" style="top:330px;"><div class="k">It catches mistakes</div><div class="v">We fed it 7 fake reports with one planted error each. The correct one scores <b>20</b>, every wrong one less, down to <b>9</b>.</div></div>
   <div class="side" style="top:600px;"><div class="k">Better weights for beginners</div><div class="v">Correct report 20 → <b>25</b> points<br>Price 14 → <b>9</b> points<br><span>Total stays 100</span></div></div>
   <div class="src">Also: a measured upload test (10 points) · proposal/ in the repo</div>
-  <div class="pg">7 / 8</div>
+  <div class="pg">8 / 9</div>
 </section>
 
 <!-- 8 PROOF -->
@@ -219,12 +265,7 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
 </main>
 <div class="hud" id="hud"></div>
 <script>
-const B=[["Correct answer",null,2414.55,906.47,1],["CoinTracking","cointracking.info",2540.74,780.28],["Blockpit","blockpit.io",2530.21,790.81],["Divly","divly.com",2518.42,802.60],["Coinpanda","coinpanda.io",2401.22,919.80]];
-const W=1000, max=3321.02*1.08, f=v=>'€'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById('bars').innerHTML=B.map(([n,l,a,b,e],k)=>`<div class="bar${e?' exp':''}"${k===B.length-1?' style="border-bottom:2px solid var(--line)"':''}>
- <div class="nm">${l?`<img class="logo sm" style="width:48px;height:48px;border-radius:12px" src="assets/${l}.png" alt="">`:''}${n}</div>
- <div class="tr"><div class="a" style="width:${a/max*W}px"></div><div class="b" style="width:${b/max*W}px"></div><div class="goal" style="left:${3321.02/max*W}px"></div></div>
- <div class="tot">${f(a+b)}<small>${f(a)} + ${f(b)}</small></div></div>`).join('');
+
 const slides=[...document.querySelectorAll('.slide')], hud=document.getElementById('hud'); let i=0, t;
 function fit(){document.querySelector('.deck').style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))}
 function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
