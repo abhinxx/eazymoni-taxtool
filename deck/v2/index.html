@@ -45,11 +45,14 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
 .scale .c.hi .k, .scale .c.hi .ds { color:rgba(255,255,255,.88); }
 
 /* 3 what we did */
-.step { position:absolute; top:430px; width:480px; }
-.step .num { width:72px; height:72px; border-radius:36px; background:var(--accent); color:#fff; font-size:34px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-bottom:36px; }
-.step .name { font-size:52px; font-weight:600; letter-spacing:-0.025em; line-height:1.1; margin-bottom:20px; }
-.step .desc { font-size:30px; line-height:1.4; color:var(--muted); }
-.line3 { position:absolute; left:196px; top:466px; width:1120px; height:2px; background:var(--line); }
+.step { position:absolute; top:400px; width:340px; }
+.step .num { width:72px; height:72px; border-radius:36px; background:var(--ink); color:#fff; font-size:34px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-bottom:28px; }
+.step .num.ai { background:var(--accent); }
+.step .who { font-size:24px; font-weight:600; color:var(--muted); margin-bottom:10px; }
+.step .who.ai { color:var(--accent); }
+.step .name { font-size:42px; font-weight:600; letter-spacing:-0.025em; line-height:1.1; margin-bottom:20px; }
+.step .desc { font-size:27px; line-height:1.4; color:var(--muted); }
+.line3 { position:absolute; left:196px; top:436px; width:1260px; height:2px; background:var(--line); }
 .trades { position:absolute; left:160px; top:870px; width:1600px; display:flex; gap:16px; }
 .trades span { font-size:24px; background:var(--soft); border-radius:999px; padding:12px 22px; }
 
@@ -174,11 +177,12 @@ html, body { height:100%; background:#e9e9ee; overflow:hidden; font-family:-appl
 
 <!-- 3 WHAT WE DID -->
 <section class="slide" data-label="What we did">
-  <div class="h1">What we did.</div>
+  <div class="h1" style="font-size:88px;">What we did.<br><span class="muted">People test, AI does the paperwork.</span></div>
   <div class="line3"></div>
-  <div class="step" style="left:160px;"><div class="num">1</div><div class="name">One fake portfolio</div><div class="desc">10 crypto trades from LIGHT UP. The correct tax result is known to the cent.</div></div>
-  <div class="step" style="left:720px;"><div class="num">2</div><div class="name">Upload it to every tool</div><div class="desc">Free accounts, stopwatch running, a screenshot of every result.</div></div>
-  <div class="step" style="left:1280px;"><div class="num">3</div><div class="name">Check every number</div><div class="desc">Our code compares what each tool shows with the right answer: 136 checks.</div></div>
+  <div class="step" style="left:160px;"><div class="num">1</div><div class="who">LIGHT UP</div><div class="name">One fake portfolio</div><div class="desc">10 crypto trades. The correct tax result is known to the cent.</div></div>
+  <div class="step" style="left:580px;"><div class="num ai">2</div><div class="who ai">AI agent</div><div class="name">Converts it for each tool</div><div class="desc">Every app wants its own file format. The agent read each app's import guide and wrote the files.</div></div>
+  <div class="step" style="left:1000px;"><div class="num">3</div><div class="who">Louisa, Abhinav</div><div class="name">Upload to every tool</div><div class="desc">Free accounts, stopwatch running, a screenshot of every result.</div></div>
+  <div class="step" style="left:1420px;"><div class="num ai">4</div><div class="who ai">AI agent</div><div class="name">Checks every number</div><div class="desc">Reads our screenshots and compares them with the right answer: 136 checks.</div></div>
   <div class="trades"><span>3 × buy</span><span>3 × staking reward</span><span>1 × swap ETH → SOL</span><span>3 × sell</span><span class="muted" style="background:none;">Bitcoin, Ethereum, Solana · 2024–2025 · real prices</span></div>
   <div class="pg">3 / 9</div>
 </section>
