@@ -53,12 +53,20 @@ Why for beginners: a wrong report is the costliest failure for a beginner, who c
 **Inputs:** the official sample dataset, unchanged in `data/sample/`. **Settings:** free versions, e-mail sign-up, Germany, EUR, FIFO. **Units:** EUR, 2 decimals. **Tolerance:** 1 % per figure (official README); staking and swap values are checked as totals (revision below). **Sources:** each tool's public import template, URLs in `code/convert.py`, retrieved 28.11.2026.
 
 1. `python3 code/convert.py` writes `imports/<tool>.csv`, plus `imports/broken/<tool>-broken.csv` (T05 with month 13) for the error test.
-2. A person signs up, uploads the file, times it with a stopwatch, and notes errors.
-3. Check T01-T10: type, amount, date; euro value for buys and sells.
+2. A person signs up with e-mail only and uploads the file through the route below, timing it with a stopwatch from opening the import page to "imported". Note every error message.
+
+   | Tool | Sign-up (track brief) | Import route that worked | File |
+   |---|---|---|---|
+   | CoinTracking | https://cointracking.info | Imports > CSV Import (not Universal Import) | `imports/cointracking.csv` |
+   | Blockpit | https://blockpit.io | Integrations > Manual Integration > upload template | `imports/blockpit.csv` |
+   | Divly | https://divly.com | Add Wallets & Exchanges > search "custom" > Import Custom File | `imports/divly.csv` |
+   | Coinpanda | https://coinpanda.io | Accounts > Custom > upload CSV | `imports/coinpanda.csv` |
+
+3. Check T01-T10: type, amount and date for all ten; euro value for buys and sells (T01-T03, T07, T09, T10). Staking (T04-T06) and the swap (T08) are judged by totals: staking income €17.71 and T08 + T09 gain €3,321.02, each ±1 %. This revised rule is the scoring rule; the strict 1 %-per-figure column in `results/COMPARISON.md` is shown only for transparency.
 4. Record holdings and cost basis on 31.12.2025, and the gain per sale if shown. The cost basis reveals the method for free: BTC €754.40 = FIFO, €913.16 = LIFO.
-5. Upload the broken file and note the error. Edit T05 and back, timed.
+5. Error test: upload the broken file and copy the error text. Correction test: change T05's amount from 0.003 to 0.004 ETH, confirm holdings show 0.010 ETH, change it back to 0.003; time from opening the transaction list until holdings show 0.009 ETH again.
 6. Note what is free and what is paid.
-7. Write `observations/<tool>.json` and `logs/<tool>.md`, then run `python3 code/check.py` and `python3 code/compare.py`.
+7. Record the results in `observations/<tool>.json` (complete example: `observations/divly.json`) and `logs/<tool>.md`, then run `python3 code/check.py` and `python3 code/compare.py`.
 
 **Recording:** *feature absent* = 0 points; *not verified* (paywalled, or not done) = no points, the cell says "not verified"; *not applicable* does not occur with this dataset. Scoring rules were written before any tool was opened (see git history); the two revisions after the pilot are marked in the proposal files.
 
@@ -92,7 +100,8 @@ Report quality       not verified (paid)    evidence/divly-report-paywalled.png
 - Trigger: a new tax year, a new BMF letter on crypto assets, or a tool changing its import template (step 2 fails).
 - A tool can flag: wrong types, amounts, holdings, cost basis, per-sale gains and every R1-R6 deviation. A person must do the import, the error and correction tests and the screenshots, because agents do not log in.
 - Pilot discrepancies and revisions: (1) a 1 % check on every euro value failed every tool on staking and swap values, so I2 now checks those as totals; (2) R3 checked T08 and T09 separately, so it now checks their sum, which was €3,321.02 in every tool.
-- Peer reproduction: PENDING. Steps for the peer: clone; run `python3 code/convert.py`, after which `git status` shows no changes; run `python3 code/make_reports.py && python3 code/check.py` and get the synthetic scores above; run `python3 code/compare.py` and get the summary above; compare one number in `results/COMPARISON.md` with its screenshot in `evidence/`.
+- **Peer reproduction: passed.** Arhan Alp (team To_the_moon), 28.11.2026 16:41 CET, about 6 minutes, commit `6a4d221`, macOS on Apple M1, Python 3.14.6. Import files and synthetic reports rebuilt byte-identically; synthetic scores and the 136-check comparison matched; `expected-result.json` is identical to the official file (SHA-256 `767e91de…5fd92`); 3 of 3 screenshot spot-checks matched. Discrepancies: none. Full report: [results/peer-reproduction.md](results/peer-reproduction.md).
+- **Revision after the peer check:** the peer found four unclear points, now fixed in "Repeatable test": sign-up URLs and import routes are in the steps (step 2), an example observation file is named (step 7), the correction test is defined exactly (step 5), and the revised totals rule is stated as the scoring rule (step 3).
 
 ## Possible press use
 

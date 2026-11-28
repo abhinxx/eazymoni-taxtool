@@ -161,4 +161,4 @@ for t in TOOLS:
 print(f"{len(rows)} checks written")
 for t in TOOLS:
     s = summary[t]
-    print(f"{s['tool']:<13} tx {s['transactions_strict_1pct']}  hold {s['holdings_amounts']} amt / {s['holdings_cost_basis']} cb  {s['counts']}")
+    print(f"{s['tool']:<13} tx {s['transactions_strict_1pct']} (strict 1 %), {s['transactions_revised_rule']} (revised)  hold {s['holdings_amounts']} amt / {s['holdings_cost_basis']} cb  {s['counts']}")
