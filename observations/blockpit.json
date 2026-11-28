@@ -13,7 +13,10 @@
     "attempts": 1,
     "tx_imported": 10,
     "errors_shown": "not tested",
-    "minutes": null
+    "minutes": 1.67,
+    "time_raw": "1:40",
+    "time_kind": "tester stopwatch, rough",
+    "tester_comment": "Pretty straightforward."
   },
   "transactions": {
     "T01": {

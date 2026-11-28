@@ -8,7 +8,7 @@ Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
   SOL: ok
-Import: None min, first try: True, errors shown: not tested
+Import: 1.67 min, first try: True, errors shown: not tested
 Tax report: not available in free version (report test not run)
 
 === observations/coinfox.json  [Coinfox, hands-on, screenshots read by agent]
@@ -21,7 +21,7 @@ Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
   SOL: ok
-Import: None min, first try: True, errors shown: not tested
+Import: 2.13 min, first try: True, errors shown: not tested
 Tax report: not available in free version (report test not run)
 
 === observations/cointracking.json  [CoinTracking, hands-on, screenshots read by agent]
@@ -34,7 +34,7 @@ Holdings 31.12.2025 correct: 3/3
   BTC: ok
   ETH: ok
   SOL: ok
-Import: None min, first try: False, errors shown: row-level: every rejected row named with reason + summary counts
+Import: 0.83 min, first try: False, errors shown: row-level: every rejected row named with reason + summary counts
 Tax report: not available in free version (report test not run)
 
 === observations/divly.json  [Divly, hands-on, screenshots read by agent]

@@ -14,7 +14,10 @@
     "tx_imported": 10,
     "failed_routes": "Universal Import: 0/10, default column mapping puts Trade date on column 1",
     "errors_shown": "row-level: every rejected row named with reason + summary counts",
-    "minutes": null
+    "minutes": 0.83,
+    "time_raw": "50 seconds",
+    "time_kind": "tester stopwatch, rough",
+    "tester_comment": "Imports > other CSV file > choose file > continue import > start import. Time covers the working CSV Import route only, not the earlier failed Universal Import attempts."
   },
   "transactions": {
     "T01": {
