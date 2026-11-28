@@ -41,8 +41,11 @@ ct = []
 for t in rows:
     d, tm = dt(t)
     typ = "Staking" if t["type"] == "staking_reward" else "Trade"
+    y, m, dd = d.split("-")
+    # v2 (2026-11-28 hands-on): ISO dates were rejected ("Missing trade date" on all 10 rows);
+    # CoinTracking shows DD.MM.YYYY HH:MM:SS, so use that.
     ct.append([typ, t["received_amount"], t["received_asset"], t["sent_amount"], t["sent_asset"],
-               "", "", t["account"], "", t["id"], f"{d} {tm}"])
+               "", "", t["account"], "", t["id"], f"{dd}.{m}.{y} {tm}"])
 ct_header = ["Type", "Buy Amount", "Buy Currency", "Sell Amount", "Sell Currency", "Fee",
              "Fee Currency", "Exchange", "Trade-Group", "Comment", "Date"]
 write("cointracking.csv", ct_header, ct)
