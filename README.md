@@ -58,7 +58,7 @@ Why for beginners: a wrong report is the costliest failure for a beginner, who c
    | Tool | Sign-up (track brief) | Import route that worked | File |
    |---|---|---|---|
    | CoinTracking | https://cointracking.info | Imports > CSV Import (not Universal Import) | `imports/cointracking.csv` |
-   | Blockpit | https://blockpit.io | Integrations > Manual Integration > upload template | `imports/blockpit.csv` |
+   | Blockpit | https://blockpit.io | Manual Integration > upload template (as logged by the tester) | `imports/blockpit.csv` |
    | Divly | https://divly.com | Add Wallets & Exchanges > search "custom" > Import Custom File | `imports/divly.csv` |
    | Coinpanda | https://coinpanda.io | Accounts > Custom > upload CSV | `imports/coinpanda.csv` |
 
